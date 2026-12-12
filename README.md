@@ -7,4 +7,4 @@ A game-show trivia game for the TV and phones. The host screen shows a QR code. 
 - **Game controllers:** plug them into the host computer and press any button in the lobby to add a player. B, X, Y and A (or the d-pad) pick the four answers.
 - **Pass-and-play:** one device, private timed turns.
 
-Everything is in `index.html`. Phones connect directly to the host screen through the free public PeerJS service, so no accounts or server are needed.
+Everything is in `index.html`. Phones and the host screen talk through a free public MQTT relay (HiveMQ, with EMQX and Mosquitto as fallbacks) over secure websockets, so no accounts or server are needed. Player names and answers pass through that public relay under a random game code.
