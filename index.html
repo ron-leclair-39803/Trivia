@@ -74,6 +74,13 @@ button.tile:active{transform:scale(.97)}
 .names div{display:flex;gap:8px}
 .names button{flex:none;padding:0 16px}
 .err{color:var(--c0);font-weight:500}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-inline-end:8px;vertical-align:baseline;flex:none}
+.nm small{display:block;font-weight:400;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tgrid label{display:flex;align-items:center;gap:6px}
+.names .prow,.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,10em) auto;gap:8px;align-items:center}
+.prow .pn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvp{margin-top:14px;color:var(--dim)}
 .qr{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
 .qr svg{width:clamp(180px,24vw,280px);height:auto;border-radius:16px;flex:none}
 .qr div{flex:1 1 180px;display:grid;gap:8px}
@@ -4853,7 +4860,522 @@ const BANK=[
 {c:'Space',q:'Astronauts say space smells like…',a:'Seared steak and hot metal',w:['Fresh rain','Burnt popcorn','Nothing at all'],f:'They notice the smell on their suits and gear when they come back inside from a spacewalk.'},
 {c:'Geography',q:'Lake Chargoggagoggmanchauggagoggchaubunagungamaugg is in which state?',a:'Massachusetts',w:['Maine','Vermont','Minnesota'],f:'It\'s in Webster, and most locals just call it Webster Lake.'},
 {c:'History',q:'Before alarm clocks, people paid a "knocker-up" to…',a:'Tap on windows to wake them',w:['Light the morning fire','Deliver fresh bread','Empty chamber pots'],f:'In industrial Britain, knocker-uppers used long poles or pea shooters to reach upstairs windows.'},
-{c:'Animals',q:'How long can a snail sleep at a stretch?',a:'Up to 3 years',w:['Up to 3 days','Up to 3 weeks','Up to 30 years'],f:'In dry or cold weather, snails seal themselves in their shells and wait for better conditions.'}
+{c:'Animals',q:'How long can a snail sleep at a stretch?',a:'Up to 3 years',w:['Up to 3 days','Up to 3 weeks','Up to 30 years'],f:'In dry or cold weather, snails seal themselves in their shells and wait for better conditions.'},
+{"c": "Animals", "q": "What is a group of crows called?", "a": "A murder", "w": ["A mob", "A huddle", "A cackle"], "f": "The name dates to the 1400s, when people made up colorful names for animal groups."},
+{"c": "Animals", "q": "How many eyes does a honeybee have?", "a": "Five", "w": ["Two", "Four", "Eight"], "f": "Bees have two big compound eyes plus three tiny simple eyes on top of their heads."},
+{"c": "Animals", "q": "What is a group of jellyfish called?", "a": "A smack", "w": ["A wobble", "A jiggle", "A sting"], "f": "Jellyfish have no brain, heart or bones."},
+{"c": "Animals", "q": "What is a baby echidna called?", "a": "A puggle", "w": ["A cub", "A kit", "A squeaker"], "f": "Echidnas are one of only two kinds of mammals that lay eggs. The platypus is the other."},
+{"c": "Animals", "q": "Which animal has the largest eyes of any living creature?", "a": "Colossal squid", "w": ["Blue whale", "Elephant", "Ostrich"], "f": "Its eyes can be about the size of a dinner plate."},
+{"c": "Animals", "q": "Roughly how many tiny teeth can a garden snail have?", "a": "Thousands", "w": ["None", "About 12", "About 100"], "f": "They sit in rows on a tongue-like ribbon called a radula."},
+{"c": "Animals", "q": "Which mammal has the longest pregnancy?", "a": "African elephant", "w": ["Blue whale", "Giraffe", "Rhinoceros"], "f": "An elephant pregnancy lasts about 22 months."},
+{"c": "Animals", "q": "What color is hippo sweat?", "a": "Reddish-orange", "w": ["Clear", "Milky white", "Green"], "f": "It isn't really sweat. It's an oily fluid that works like sunscreen."},
+{"c": "Animals", "q": "Which bird lays the largest egg compared to its body size?", "a": "Kiwi", "w": ["Ostrich", "Emu", "Albatross"], "f": "A kiwi egg can be about 20 percent of the mother's body weight."},
+{"c": "Animals", "q": "What is the fastest animal on Earth in a dive?", "a": "Peregrine falcon", "w": ["Golden eagle", "Swift", "Bald eagle"], "f": "Peregrines have been clocked at more than 200 mph in a dive."},
+{"c": "Animals", "q": "A starfish can push which organ out of its body to eat?", "a": "Its stomach", "w": ["Its heart", "Its lungs", "Its brain"], "f": "It digests its prey outside its body, then pulls the stomach back in."},
+{"c": "Animals", "q": "Which of these animals has blue blood?", "a": "Horseshoe crab", "w": ["Starfish", "Jellyfish", "Sea turtle"], "f": "Its blood uses copper, not iron, to carry oxygen."},
+{"c": "Animals", "q": "How do frogs help push food down their throats?", "a": "With their eyeballs", "w": ["By chewing with their tongue", "By swallowing air first", "By shaking their heads"], "f": "A frog's eyes sink into its head and press the food down."},
+{"c": "Animals", "q": "What is a male ferret called?", "a": "A hob", "w": ["A jack", "A buck", "A tom"], "f": "A female ferret is a jill, and a baby is a kit."},
+{"c": "Animals", "q": "What is a group of rhinos called?", "a": "A crash", "w": ["A bash", "A thud", "A rumble"], "f": "Rhinos can run about 30 mph despite their size."},
+{"c": "Animals", "q": "How many legs does a lobster have, counting its claws?", "a": "Ten", "w": ["Eight", "Six", "Twelve"], "f": "Lobsters are decapods, which means ten legs."},
+{"c": "Animals", "q": "The axolotl is a type of…", "a": "Salamander", "w": ["Fish", "Lizard", "Frog"], "f": "Axolotls can regrow lost legs and even parts of their hearts."},
+{"c": "Animals", "q": "What is a group of ferrets called?", "a": "A business", "w": ["A company", "A mischief", "A gang"], "f": "\"Mischief\" is the word for a group of rats."},
+{"c": "Animals", "q": "Which animal makes the loudest sound of any animal?", "a": "Sperm whale", "w": ["Blue whale", "Howler monkey", "African elephant"], "f": "Its clicks can reach about 230 decibels underwater."},
+{"c": "Animals", "q": "What is a group of zebras called?", "a": "A dazzle", "w": ["A stripe", "A flicker", "A dash"], "f": "The moving stripes make it hard for predators to pick out one zebra."},
+{"c": "Animals", "q": "How many hearts does an earthworm have?", "a": "Five", "w": ["One", "Two", "Ten"], "f": "It has five pairs of pumping vessels, usually counted as five hearts."},
+{"c": "Animals", "q": "Which bird's nest is used to make a famous Asian soup?", "a": "Swiftlet", "w": ["Sparrow", "Swallow", "Hummingbird"], "f": "Swiftlets build their nests out of their own hardened saliva."},
+{"c": "Animals", "q": "Which of these animals has rectangular pupils?", "a": "Goat", "w": ["Cat", "Owl", "Rabbit"], "f": "The wide pupils help goats spot predators all around them."},
+{"c": "Animals", "q": "Sea otters often hold paws while they sleep. Why?", "a": "So they don't drift apart", "w": ["To stay warm", "To scare off sharks", "To share food"], "f": "A group of resting otters is called a raft."},
+{"c": "Animals", "q": "Which animal can sleep up to 22 hours a day?", "a": "Koala", "w": ["Sloth", "Cat", "Panda"], "f": "Eucalyptus leaves give koalas very little energy, so they rest most of the day."},
+{"c": "Animals", "q": "What is a baby swan called?", "a": "A cygnet", "w": ["A gosling", "A squab", "A cria"], "f": "A gosling is a baby goose and a cria is a baby llama."},
+{"c": "Animals", "q": "Which of these animals can't jump?", "a": "Elephant", "w": ["Kangaroo", "Deer", "Horse"], "f": "An elephant always keeps at least one foot on the ground."},
+{"c": "Animals", "q": "About how far can an owl turn its head?", "a": "270 degrees", "w": ["90 degrees", "180 degrees", "360 degrees"], "f": "Owls can't move their eyes in their sockets, so they turn their heads instead."},
+{"c": "Animals", "q": "What is a female donkey called?", "a": "A jenny", "w": ["A mare", "A hinny", "A filly"], "f": "A male donkey is called a jack."},
+{"c": "Animals", "q": "Butterflies taste with their…", "a": "Feet", "w": ["Antennae", "Wings", "Eyes"], "f": "They have taste sensors on their feet to check whether a leaf is good for their eggs."},
+{"c": "Animals", "q": "Cats can't taste…", "a": "Sweetness", "w": ["Saltiness", "Bitterness", "Sourness"], "f": "Cats lack a working gene for the sweet taste receptor."},
+{"c": "Animals", "q": "Which animal can freeze solid in winter and thaw back to life in spring?", "a": "Wood frog", "w": ["Polar bear", "Arctic fox", "Emperor penguin"], "f": "Its heart stops completely while it is frozen."},
+{"c": "Animals", "q": "Tardigrades are tiny animals also known as…", "a": "Water bears", "w": ["Rock lice", "Sand mites", "Dust hogs"], "f": "They can survive boiling, freezing, radiation and even outer space."},
+{"c": "Animals", "q": "About how long is a giraffe's tongue?", "a": "18 to 20 inches", "w": ["6 inches", "3 feet", "10 inches"], "f": "The dark tongue can wrap around thorny branches."},
+{"c": "Animals", "q": "Which animal has the strongest bite ever measured?", "a": "Saltwater crocodile", "w": ["Great white shark", "Hippopotamus", "Lion"], "f": "Its bite force has been measured at about 3,700 pounds per square inch."},
+{"c": "Animals", "q": "What is the largest species of penguin?", "a": "Emperor", "w": ["King", "Adélie", "Gentoo"], "f": "Emperor penguins can stand about 4 feet tall."},
+{"c": "Animals", "q": "Which continent has no native ants?", "a": "Antarctica", "w": ["Australia", "Europe", "South America"], "f": "Ants live on every other continent."},
+{"c": "Animals", "q": "Which of these is true of seahorses?", "a": "The males give birth", "w": ["They mate for one season only", "They can't swim", "They have no eyes"], "f": "The female puts her eggs in the male's pouch, and he carries them until they hatch."},
+{"c": "Animals", "q": "What is a group of kangaroos called?", "a": "A mob", "w": ["A hop", "A pack", "A bounce"], "f": "Kangaroos can't easily walk backwards."},
+{"c": "Animals", "q": "Which animal has a tongue that can be longer than its body?", "a": "Chameleon", "w": ["Anteater", "Frog", "Giraffe"], "f": "Some chameleons can shoot their tongue out to twice their body length."},
+{"c": "Animals", "q": "Which animal has the highest blood pressure?", "a": "Giraffe", "w": ["Elephant", "Blue whale", "Cheetah"], "f": "It needs the pressure to pump blood all the way up its long neck."},
+{"c": "Animals", "q": "What can't hummingbirds do?", "a": "Walk or hop", "w": ["Hover", "Fly backwards", "Fly upside down"], "f": "Their feet are so tiny that they can only perch and shuffle sideways."},
+{"c": "Animals", "q": "What is a baby hare called?", "a": "A leveret", "w": ["A kit", "A kid", "A fawn"], "f": "Unlike rabbits, hares are born with fur and their eyes open."},
+{"c": "Animals", "q": "Which fish can climb up onto tree roots and mangroves?", "a": "Mudskipper", "w": ["Catfish", "Pufferfish", "Clownfish"], "f": "Mudskippers breathe through their skin and use their fins like little arms."},
+{"c": "Animals", "q": "A cockroach can live for about a week without its…", "a": "Head", "w": ["Legs", "Antennae", "Wings"], "f": "It breathes through holes in its body, so it eventually dies of thirst."},
+{"c": "Animals", "q": "How many arms does a squid have, counting its two tentacles?", "a": "Ten", "w": ["Eight", "Six", "Twelve"], "f": "The two tentacles are longer and grab prey. The other eight are arms."},
+{"c": "Animals", "q": "What is a group of pugs called?", "a": "A grumble", "w": ["A snort", "A squish", "A huff"], "f": "Pugs were bred as companion dogs for Chinese emperors."},
+{"c": "Animals", "q": "What is the hippopotamus's closest living relative?", "a": "Whales", "w": ["Pigs", "Rhinos", "Elephants"], "f": "Hippos and whales shared an ancestor around 55 million years ago."},
+{"c": "Animals", "q": "Kopi luwak, one of the world's priciest coffees, passes through which animal first?", "a": "Civet", "w": ["Monkey", "Bat", "Goat"], "f": "The civet eats coffee cherries, and the beans are collected from its droppings."},
+{"c": "Animals", "q": "What is the largest living species of lizard?", "a": "Komodo dragon", "w": ["Green iguana", "Gila monster", "Frilled lizard"], "f": "Komodo dragons can grow about 10 feet long."},
+{"c": "Words", "q": "What is the \"&\" symbol called?", "a": "Ampersand", "w": ["Octothorpe", "Pilcrow", "Asterism"], "f": "It comes from \"and per se and\", which kids used to recite at the end of the alphabet."},
+{"c": "Words", "q": "What is the ¶ paragraph symbol called?", "a": "Pilcrow", "w": ["Dagger", "Caret", "Section mark"], "f": "Medieval scribes used it to mark the start of a new thought."},
+{"c": "Words", "q": "What is the ‽ symbol, a mix of ? and !, called?", "a": "Interrobang", "w": ["Exclamark", "Questionbang", "Shriek"], "f": "An advertising man invented it in 1962."},
+{"c": "Words", "q": "What does \"sesquipedalian\" describe?", "a": "Using long words", "w": ["Walking on tiptoe", "A six-sided shape", "Speaking very fast"], "f": "It comes from Latin for \"a foot and a half long\"."},
+{"c": "Words", "q": "What is a word that reads the same backward and forward called?", "a": "A palindrome", "w": ["An anagram", "A homophone", "A spoonerism"], "f": "\"Racecar\" and \"level\" are classic examples."},
+{"c": "Words", "q": "What is the fear of the number 13 called?", "a": "Triskaidekaphobia", "w": ["Numerophobia", "Decaphobia", "Arithmophobia"], "f": "Many tall buildings skip the 13th floor because of it."},
+{"c": "Words", "q": "What is the word for a group of three related books or films?", "a": "Trilogy", "w": ["Triptych", "Trifecta", "Triad"], "f": "A set of four is a tetralogy."},
+{"c": "Words", "q": "What does \"defenestrate\" mean?", "a": "Throw out a window", "w": ["Remove a fence", "Defend a castle", "Peel fruit"], "f": "Fenestra is Latin for window."},
+{"c": "Words", "q": "What is a \"nudiustertian\" day?", "a": "The day before yesterday", "w": ["A day with no plans", "A rainy day", "Leap day"], "f": "It's a very old word that has made a small comeback online."},
+{"c": "Words", "q": "\"Gardyloo\" was a warning shouted in old Edinburgh before…", "a": "Dumping waste out a window", "w": ["Closing the city gates", "A cannon fired", "Rain started"], "f": "It comes from the French \"gare à l'eau\", or \"beware of the water\"."},
+{"c": "Words", "q": "What is the name for the \"e\" sound in an unstressed syllable, as in \"sofa\"?", "a": "Schwa", "w": ["Umlaut", "Glottal", "Breve"], "f": "It's the most common vowel sound in English."},
+{"c": "Words", "q": "Which word is its own opposite, meaning both \"to fasten\" and \"to separate\"?", "a": "Cleave", "w": ["Bolt", "Sanction", "Dust"], "f": "Words like this are called contronyms."},
+{"c": "Words", "q": "What is a \"griffonage\"?", "a": "Sloppy handwriting", "w": ["A mythical beast's nest", "A fancy hat", "A type of soup"], "f": "It comes from the French word for scribbling."},
+{"c": "Words", "q": "What is the dot-dot accent over letters like ë called in English?", "a": "Diaeresis", "w": ["Tilde", "Cedilla", "Circumflex"], "f": "In \"naïve\" it shows the two vowels are said separately."},
+{"c": "Words", "q": "What is the little hook under the \"c\" in \"façade\" called?", "a": "Cedilla", "w": ["Tilde", "Breve", "Ogonek"], "f": "It tells you to say the c like an s."},
+{"c": "Words", "q": "What is the word for the fear of being without your phone?", "a": "Nomophobia", "w": ["Teleophobia", "Cellophobia", "Signalphobia"], "f": "It's short for \"no-mobile-phone phobia\"."},
+{"c": "Words", "q": "What is \"bumfuzzle\" an old word for?", "a": "To confuse", "w": ["To trip over", "To mumble", "To nap"], "f": "It's been around since the 1800s."},
+{"c": "Words", "q": "What is the hole in the middle of a bagel or doughnut called in geometry?", "a": "A torus", "w": ["A sphere", "A helix", "A cone"], "f": "A torus is the ring shape itself."},
+{"c": "Words", "q": "What does \"lollygag\" mean?", "a": "To dawdle or waste time", "w": ["To eat sweets", "To gossip", "To laugh loudly"], "f": "It's an American word from the 1800s."},
+{"c": "Words", "q": "What is a \"snollygoster\"?", "a": "A shrewd, unprincipled person", "w": ["A ghost in a mirror", "A sneeze", "A child's toy"], "f": "President Truman liked to use the word for slippery politicians."},
+{"c": "Words", "q": "What is a \"wamble\"?", "a": "A rumbling of the stomach", "w": ["A wobbly walk", "A sheep's call", "A fast dance"], "f": "It can also mean to feel sick."},
+{"c": "Words", "q": "\"Kerfuffle\" means…", "a": "A fuss or commotion", "w": ["A fancy hairstyle", "A loud sneeze", "A small cake"], "f": "It likely comes from Scottish and Irish words for a disturbance."},
+{"c": "Words", "q": "What is the fear of peanut butter sticking to the roof of your mouth called?", "a": "Arachibutyrophobia", "w": ["Peanutophobia", "Glutinophobia", "Palatophobia"], "f": "Arachis is the Latin name for the peanut plant."},
+{"c": "Words", "q": "Which language does the word \"kindergarten\" come from?", "a": "German", "w": ["Dutch", "French", "Danish"], "f": "It means \"children's garden\"."},
+{"c": "Words", "q": "Which language gave English the word \"ketchup\"?", "a": "Chinese (Hokkien)", "w": ["Spanish", "Hindi", "Portuguese"], "f": "The original was a fermented fish sauce, not a tomato sauce."},
+{"c": "Words", "q": "What is a \"callipygian\" person known for?", "a": "Shapely buttocks", "w": ["Beautiful handwriting", "A loud voice", "Long fingers"], "f": "It's from Greek words for \"beautiful\" and \"rump\"."},
+{"c": "Words", "q": "The word \"salary\" comes from the Latin word for…", "a": "Salt", "w": ["Silver", "Bread", "Soldier"], "f": "Salt was valuable, and the word is linked to Roman soldiers' pay."},
+{"c": "Words", "q": "What does the \"e\" in \"e.g.\" stand for?", "a": "Exempli", "w": ["Est", "Ego", "Ergo"], "f": "E.g. is short for \"exempli gratia\", Latin for \"for the sake of example\"."},
+{"c": "Words", "q": "What does \"i.e.\" stand for in Latin?", "a": "Id est", "w": ["In extremis", "Ipso ergo", "Ita est"], "f": "It means \"that is\", as in \"in other words\"."},
+{"c": "Words", "q": "What is a word made by combining two others, like \"brunch\", called?", "a": "A portmanteau", "w": ["A palindrome", "A homonym", "An acronym"], "f": "Lewis Carroll used the word this way in \"Through the Looking-Glass\"."},
+{"c": "Words", "q": "\"Laser\" started out as…", "a": "An acronym", "w": ["A brand name", "A Greek word", "An inventor's surname"], "f": "It stands for light amplification by stimulated emission of radiation."},
+{"c": "Words", "q": "Which word was originally a brand name?", "a": "Escalator", "w": ["Elevator", "Staircase", "Conveyor"], "f": "Otis Elevator Company lost the trademark in 1950."},
+{"c": "Words", "q": "Which everyday word was originally a trademark for a frozen dessert on a stick?", "a": "Popsicle", "w": ["Sundae", "Sherbet", "Slushie"], "f": "An 11-year-old reportedly invented it by accident in 1905."},
+{"c": "Words", "q": "What is a \"fortnight\"?", "a": "Two weeks", "w": ["Four nights", "Forty nights", "A fort's night watch"], "f": "It's short for \"fourteen nights\"."},
+{"c": "Words", "q": "What is the word for the day after tomorrow, now mostly out of use in English?", "a": "Overmorrow", "w": ["Twomorrow", "Postmorrow", "Aftermorn"], "f": "German still has \"übermorgen\"."},
+{"c": "Words", "q": "What is the \"lunula\"?", "a": "The pale half-moon at the base of a fingernail", "w": ["A small lake", "A moth", "A baby moon"], "f": "Its name is Latin for \"little moon\"."},
+{"c": "Words", "q": "What is the dent between your nose and upper lip called?", "a": "The philtrum", "w": ["The glabella", "The tragus", "The septum"], "f": "Nearly all mammals have one."},
+{"c": "Words", "q": "What is the small flap at the front of your ear called?", "a": "The tragus", "w": ["The lobe", "The helix", "The canthus"], "f": "Some people get it pierced."},
+{"c": "Words", "q": "What is the formal word for a hiccup?", "a": "Singultus", "w": ["Spasmus", "Glottus", "Diaphragmus"], "f": "It comes from Latin for \"a catch in the breath\"."},
+{"c": "Words", "q": "What is \"borborygmus\"?", "a": "Stomach rumbling", "w": ["A deep sleep", "A sneeze", "Ringing ears"], "f": "The word sounds a bit like the noise it names."},
+{"c": "Words", "q": "What is the word for brain freeze from cold food?", "a": "Sphenopalatine ganglioneuralgia", "w": ["Cryocephalgia", "Frigoneuritis", "Gelidosis"], "f": "It's caused by blood vessels in the roof of the mouth reacting to the cold."},
+{"c": "Words", "q": "What is a \"zarf\"?", "a": "A holder for a cup without a handle", "w": ["A desert wind", "A type of turban", "A small boat"], "f": "Modern coffee-cup sleeves are a kind of zarf."},
+{"c": "Words", "q": "What is the metal band that holds a pencil eraser called?", "a": "A ferrule", "w": ["An aglet", "A grommet", "A collet"], "f": "Ferrules also cap the ends of canes and umbrellas."},
+{"c": "Words", "q": "What is the indent at the bottom of a wine bottle called?", "a": "A punt", "w": ["A kick", "A dimple", "A well"], "f": "It makes the bottle stronger and catches sediment."},
+{"c": "Words", "q": "What is the \"crown\" of a pineapple?", "a": "Its leafy top", "w": ["Its base", "Its core", "Its skin"], "f": "You can plant the crown to grow a new pineapple."},
+{"c": "Words", "q": "What is a \"muntin\"?", "a": "A strip dividing panes of glass in a window", "w": ["A mountain goat", "A winter mitten", "A wooden spoon"], "f": "Muntins are what make a window look like a grid."},
+{"c": "History", "q": "Which U.S. president is in the National Wrestling Hall of Fame?", "a": "Abraham Lincoln", "w": ["George Washington", "Theodore Roosevelt", "Andrew Jackson"], "f": "Lincoln reportedly lost only one of about 300 matches."},
+{"c": "History", "q": "Which U.S. president is the only one to serve two non-consecutive terms before 2025?", "a": "Grover Cleveland", "w": ["Ulysses S. Grant", "Theodore Roosevelt", "Martin Van Buren"], "f": "Donald Trump became the second in 2025."},
+{"c": "History", "q": "Who was the only U.S. president to also serve as Chief Justice of the Supreme Court?", "a": "William Howard Taft", "w": ["John Adams", "James Madison", "Woodrow Wilson"], "f": "Taft said being Chief Justice was the job he liked better."},
+{"c": "History", "q": "What did Paul Revere do for a living?", "a": "Silversmith", "w": ["Blacksmith", "Printer", "Tailor"], "f": "He also made copper sheeting and worked as a dentist on the side."},
+{"c": "History", "q": "Which ancient wonder was located in Alexandria, Egypt?", "a": "The Lighthouse (Pharos)", "w": ["The Hanging Gardens", "The Colossus", "The Temple of Artemis"], "f": "It stood for over 1,500 years before earthquakes toppled it."},
+{"c": "History", "q": "In what year did the Titanic sink?", "a": "1912", "w": ["1905", "1915", "1921"], "f": "It went down on its first voyage, in April 1912."},
+{"c": "History", "q": "What was the name of the ship that carried the Pilgrims to America in 1620?", "a": "Mayflower", "w": ["Speedwell", "Santa Maria", "Endeavour"], "f": "The Speedwell was meant to sail too but kept leaking."},
+{"c": "History", "q": "Which country gave the Statue of Liberty to the United States?", "a": "France", "w": ["England", "Spain", "Italy"], "f": "The statue was originally copper-colored before it oxidized green."},
+{"c": "History", "q": "How long did the Great Wall of China take to build, roughly?", "a": "About 2,000 years", "w": ["About 50 years", "About 200 years", "About 10 years"], "f": "It was built and rebuilt by many dynasties."},
+{"c": "History", "q": "Which famous document begins \"We the People\"?", "a": "The U.S. Constitution", "w": ["The Declaration of Independence", "The Bill of Rights", "The Gettysburg Address"], "f": "Its first draft was written in about four months in 1787."},
+{"c": "History", "q": "Who was the first woman to fly solo across the Atlantic?", "a": "Amelia Earhart", "w": ["Bessie Coleman", "Harriet Quimby", "Jacqueline Cochran"], "f": "She made the flight in 1932, five years after Lindbergh."},
+{"c": "History", "q": "Which empire built Machu Picchu?", "a": "Inca", "w": ["Aztec", "Maya", "Olmec"], "f": "It was built in the mid-1400s and abandoned about a century later."},
+{"c": "History", "q": "What was the first capital of the United States under the Constitution?", "a": "New York City", "w": ["Philadelphia", "Boston", "Washington, D.C."], "f": "George Washington was inaugurated on Wall Street in 1789."},
+{"c": "History", "q": "Which war is the Battle of Hastings, in 1066, connected with?", "a": "The Norman conquest of England", "w": ["The Hundred Years' War", "The Crusades", "The Wars of the Roses"], "f": "William the Conqueror's victory changed the English language forever."},
+{"c": "History", "q": "Which Roman emperor is said to have made his horse a consul, or planned to?", "a": "Caligula", "w": ["Nero", "Augustus", "Hadrian"], "f": "The horse's name was Incitatus."},
+{"c": "History", "q": "Olympic gold medals today are mostly made of…", "a": "Silver", "w": ["Solid gold", "Bronze", "Copper"], "f": "The last solid gold Olympic medals were awarded in 1912."},
+{"c": "History", "q": "Which explorer's crew completed the first voyage around the world?", "a": "Ferdinand Magellan", "w": ["Christopher Columbus", "Vasco da Gama", "James Cook"], "f": "Magellan himself was killed in the Philippines before the trip ended."},
+{"c": "History", "q": "In which country were the first modern Olympic Games held, in 1896?", "a": "Greece", "w": ["France", "England", "Sweden"], "f": "They were held in Athens."},
+{"c": "History", "q": "Which U.S. state was once an independent country called the Vermont Republic?", "a": "Vermont", "w": ["Texas", "California", "Hawaii"], "f": "It was independent from 1777 to 1791."},
+{"c": "History", "q": "Who was the first person to reach the South Pole?", "a": "Roald Amundsen", "w": ["Robert Falcon Scott", "Ernest Shackleton", "Richard Byrd"], "f": "Amundsen beat Scott's team by about five weeks in 1911."},
+{"c": "History", "q": "What were the first words spoken on the telephone?", "a": "\"Mr. Watson, come here\"", "w": ["\"Hello, can you hear me?\"", "\"What hath God wrought\"", "\"Testing, one, two\""], "f": "Alexander Graham Bell said them in 1876."},
+{"c": "History", "q": "What did Samuel Morse send as the first long-distance telegraph message?", "a": "\"What hath God wrought\"", "w": ["\"Mr. Watson, come here\"", "\"Hello, Baltimore\"", "\"Is anyone there?\""], "f": "The message went from Washington to Baltimore in 1844."},
+{"c": "History", "q": "Which country had the first female prime minister in the world?", "a": "Sri Lanka", "w": ["India", "Israel", "United Kingdom"], "f": "Sirimavo Bandaranaike took office in 1960."},
+{"c": "History", "q": "Before Hawaii became a U.S. state, it was a…", "a": "Kingdom", "w": ["Spanish colony", "French territory", "Russian colony"], "f": "Queen Liliʻuokalani was its last monarch."},
+{"c": "History", "q": "What was Mount Rushmore's sculptor's name?", "a": "Gutzon Borglum", "w": ["Daniel Chester French", "Frederick Law Olmsted", "Augustus Saint-Gaudens"], "f": "His son Lincoln Borglum finished the work after his death in 1941."},
+{"c": "History", "q": "How many people signed the Declaration of Independence?", "a": "56", "w": ["13", "39", "100"], "f": "John Hancock signed first and largest."},
+{"c": "History", "q": "What was the name of the first artificial satellite?", "a": "Sputnik 1", "w": ["Explorer 1", "Vostok 1", "Telstar"], "f": "The Soviet Union launched it in 1957."},
+{"c": "History", "q": "Which pharaoh's nearly intact tomb was found in 1922?", "a": "Tutankhamun", "w": ["Ramses II", "Cleopatra", "Khufu"], "f": "Howard Carter found it in the Valley of the Kings."},
+{"c": "History", "q": "The Rosetta Stone helped scholars decode…", "a": "Egyptian hieroglyphs", "w": ["Mayan glyphs", "Cuneiform", "Linear B"], "f": "It carries the same decree in three scripts."},
+{"c": "History", "q": "Which city was buried by the eruption of Mount Vesuvius in 79 AD?", "a": "Pompeii", "w": ["Rome", "Naples", "Athens"], "f": "Herculaneum was buried in the same eruption."},
+{"c": "History", "q": "Who was the British monarch during the American Revolution?", "a": "George III", "w": ["George II", "Victoria", "William IV"], "f": "He reigned for nearly 60 years."},
+{"c": "History", "q": "In what year did the Berlin Wall fall?", "a": "1989", "w": ["1985", "1991", "1979"], "f": "It had stood since 1961."},
+{"c": "History", "q": "Which U.S. president created the first national monument and set aside about 230 million acres of public land?", "a": "Theodore Roosevelt", "w": ["Franklin D. Roosevelt", "Abraham Lincoln", "Woodrow Wilson"], "f": "Devils Tower in Wyoming was the first national monument, in 1906."},
+{"c": "History", "q": "Which was the first U.S. national park?", "a": "Yellowstone", "w": ["Yosemite", "Grand Canyon", "Acadia"], "f": "It was established in 1872."},
+{"c": "History", "q": "Who invented the first practical cotton gin?", "a": "Eli Whitney", "w": ["Cyrus McCormick", "Samuel Slater", "John Deere"], "f": "He patented it in 1794."},
+{"c": "History", "q": "The \"Boston Tea Party\" protest was mainly about…", "a": "Taxes on tea", "w": ["The price of coffee", "Bad weather", "A shipwreck"], "f": "Colonists dumped 342 chests of tea into Boston Harbor in 1773."},
+{"c": "History", "q": "What was the original name of New York City?", "a": "New Amsterdam", "w": ["New Jersey", "Fort Orange", "New Holland"], "f": "The English renamed it in 1664."},
+{"c": "History", "q": "Which famous Viking is believed to have reached North America about 500 years before Columbus?", "a": "Leif Erikson", "w": ["Erik the Red", "Ragnar Lothbrok", "Harald Hardrada"], "f": "A Norse site has been found at L'Anse aux Meadows in Newfoundland."},
+{"c": "History", "q": "In Medieval Europe, what did a \"jester\" do?", "a": "Entertained the court", "w": ["Guarded the gate", "Cooked for the king", "Delivered messages"], "f": "Some jesters were allowed to mock the king without punishment."},
+{"c": "History", "q": "Which queen ruled England for over 44 years in the 1500s and never married?", "a": "Elizabeth I", "w": ["Mary I", "Victoria", "Anne"], "f": "She was called the Virgin Queen, and Virginia is named for her."},
+{"c": "History", "q": "What was the first U.S. state?", "a": "Delaware", "w": ["Virginia", "Massachusetts", "Pennsylvania"], "f": "Delaware ratified the Constitution on December 7, 1787."},
+{"c": "History", "q": "What was the last U.S. state admitted to the Union?", "a": "Hawaii", "w": ["Alaska", "Arizona", "New Mexico"], "f": "Hawaii became the 50th state in August 1959."},
+{"c": "History", "q": "Which famous ship carried Charles Darwin on his voyage of discovery?", "a": "HMS Beagle", "w": ["HMS Bounty", "HMS Victory", "HMS Endeavour"], "f": "The voyage lasted almost five years."},
+{"c": "History", "q": "What was the Pony Express replaced by in 1861?", "a": "The telegraph", "w": ["The railroad", "Stagecoaches", "The steamboat"], "f": "It ran for only about 18 months."},
+{"c": "History", "q": "Which ancient civilization invented the earliest known form of writing, cuneiform?", "a": "Sumerians", "w": ["Egyptians", "Greeks", "Chinese"], "f": "They pressed wedge shapes into clay tablets."},
+{"c": "History", "q": "Napoleon was born on which island?", "a": "Corsica", "w": ["Sicily", "Elba", "Sardinia"], "f": "He was later exiled to Elba and then to Saint Helena."},
+{"c": "History", "q": "Which U.S. president never lived in the White House?", "a": "George Washington", "w": ["John Adams", "Thomas Jefferson", "James Madison"], "f": "John Adams was the first to move in, in 1800."},
+{"c": "History", "q": "What were the Wright brothers' jobs before they built airplanes?", "a": "Bicycle makers", "w": ["Shoemakers", "Watchmakers", "Carpenters"], "f": "Their bicycle shop in Dayton, Ohio, paid for their flying experiments."},
+{"c": "History", "q": "Which city hosted the first Olympics to be shown on TV, in 1936?", "a": "Berlin", "w": ["London", "Los Angeles", "Paris"], "f": "Viewing rooms were set up around the city."},
+{"c": "History", "q": "Which colonial city hosted the Salem witch trials?", "a": "Salem, Massachusetts", "w": ["Plymouth, Massachusetts", "Hartford, Connecticut", "Providence, Rhode Island"], "f": "The trials happened in 1692 and 1693."},
+{"c": "Geography", "q": "What is the capital of Australia?", "a": "Canberra", "w": ["Sydney", "Melbourne", "Perth"], "f": "Canberra was purpose-built as a compromise between Sydney and Melbourne."},
+{"c": "Geography", "q": "What is the capital of Canada?", "a": "Ottawa", "w": ["Toronto", "Montreal", "Vancouver"], "f": "Queen Victoria chose it in 1857."},
+{"c": "Geography", "q": "Which country has the most natural lakes?", "a": "Canada", "w": ["Russia", "United States", "Finland"], "f": "Canada holds more than half of the world's lakes."},
+{"c": "Geography", "q": "What is the smallest U.S. state by area?", "a": "Rhode Island", "w": ["Delaware", "Connecticut", "New Jersey"], "f": "You could fit it into Alaska more than 400 times."},
+{"c": "Geography", "q": "Which U.S. state is the only one that borders just one other state?", "a": "Maine", "w": ["Florida", "Washington", "Rhode Island"], "f": "Maine only touches New Hampshire."},
+{"c": "Geography", "q": "Which river flows through the most countries?", "a": "Danube", "w": ["Nile", "Amazon", "Rhine"], "f": "The Danube passes through 10 countries."},
+{"c": "Geography", "q": "Which country has the most islands?", "a": "Sweden", "w": ["Indonesia", "Philippines", "Canada"], "f": "Sweden has over 260,000 islands, most of them small and uninhabited."},
+{"c": "Geography", "q": "What is the driest place on Earth outside the poles?", "a": "Atacama Desert", "w": ["Sahara Desert", "Death Valley", "Gobi Desert"], "f": "Some weather stations there have never recorded rain."},
+{"c": "Geography", "q": "Which country is home to the most pyramids?", "a": "Sudan", "w": ["Egypt", "Mexico", "Peru"], "f": "Sudan has more than 200 ancient Nubian pyramids."},
+{"c": "Geography", "q": "What is the deepest point in the ocean?", "a": "Challenger Deep", "w": ["Puerto Rico Trench", "Java Trench", "Tonga Deep"], "f": "It's about 36,000 feet down, in the Mariana Trench."},
+{"c": "Geography", "q": "Which African country was never colonized by a European power, apart from a brief Italian occupation?", "a": "Ethiopia", "w": ["Kenya", "Nigeria", "Ghana"], "f": "Ethiopia defeated Italy at the Battle of Adwa in 1896."},
+{"c": "Geography", "q": "Which major city straddles both Europe and Asia?", "a": "Istanbul", "w": ["Cairo", "Moscow", "Athens"], "f": "The Bosphorus strait divides Europe from Asia right through the city."},
+{"c": "Geography", "q": "Which country has the longest coastline in the world?", "a": "Canada", "w": ["Russia", "Australia", "Norway"], "f": "Canada's coastline is over 125,000 miles long."},
+{"c": "Geography", "q": "What is the highest waterfall in the world?", "a": "Angel Falls", "w": ["Niagara Falls", "Victoria Falls", "Iguazu Falls"], "f": "Angel Falls in Venezuela drops about 3,200 feet."},
+{"c": "Geography", "q": "What is the largest desert in the world?", "a": "Antarctica", "w": ["Sahara", "Arabian", "Gobi"], "f": "A desert is defined by low rainfall, not heat."},
+{"c": "Geography", "q": "Which state has the most active volcanoes?", "a": "Alaska", "w": ["Hawaii", "Washington", "California"], "f": "Alaska has dozens of historically active volcanoes."},
+{"c": "Geography", "q": "Which U.S. city is farthest north?", "a": "Utqiaġvik (Barrow), Alaska", "w": ["Fairbanks, Alaska", "Anchorage, Alaska", "Nome, Alaska"], "f": "In winter it goes about two months without the sun rising."},
+{"c": "Geography", "q": "Which two countries share the longest international border?", "a": "Canada and the United States", "w": ["Russia and China", "Argentina and Chile", "Russia and Kazakhstan"], "f": "It runs about 5,500 miles."},
+{"c": "Geography", "q": "What is the only country that is also a continent?", "a": "Australia", "w": ["Greenland", "Antarctica", "Madagascar"], "f": "Greenland is the largest island that isn't a continent."},
+{"c": "Geography", "q": "Mount Everest sits on the border of Nepal and…", "a": "China (Tibet)", "w": ["India", "Bhutan", "Pakistan"], "f": "Its peak is about 29,032 feet above sea level."},
+{"c": "Geography", "q": "What is the most visited country in the world by international tourists?", "a": "France", "w": ["United States", "Spain", "Italy"], "f": "France usually welcomes close to 90 million visitors a year."},
+{"c": "Geography", "q": "Which body of water is the saltiest on Earth among large lakes and seas?", "a": "The Dead Sea", "w": ["The Red Sea", "The Mediterranean", "Great Salt Lake"], "f": "It's so salty that people float effortlessly."},
+{"c": "Geography", "q": "Which country is home to Timbuktu?", "a": "Mali", "w": ["Niger", "Morocco", "Chad"], "f": "It was a famous center of learning in the 1400s and 1500s."},
+{"c": "Geography", "q": "Which U.S. state has the most people?", "a": "California", "w": ["Texas", "New York", "Florida"], "f": "About one in eight Americans lives there."},
+{"c": "Geography", "q": "What is the world's largest island?", "a": "Greenland", "w": ["New Guinea", "Borneo", "Madagascar"], "f": "Australia counts as a continent, not an island."},
+{"c": "Geography", "q": "Which country has three capital cities?", "a": "South Africa", "w": ["Switzerland", "Bolivia", "Netherlands"], "f": "Pretoria, Cape Town and Bloemfontein each host a branch of government."},
+{"c": "Geography", "q": "What is the longest mountain range above water?", "a": "The Andes", "w": ["The Rockies", "The Himalayas", "The Alps"], "f": "It runs about 4,300 miles along South America."},
+{"c": "Geography", "q": "Which U.S. state has the nickname \"the Ocean State\"?", "a": "Rhode Island", "w": ["Maine", "Delaware", "Hawaii"], "f": "Even though it's the smallest state, it has about 400 miles of coastline."},
+{"c": "Geography", "q": "Which ocean is the largest?", "a": "Pacific", "w": ["Atlantic", "Indian", "Arctic"], "f": "It covers about a third of Earth's surface."},
+{"c": "Geography", "q": "What is the smallest country in the world by area?", "a": "Vatican City", "w": ["Monaco", "San Marino", "Liechtenstein"], "f": "It's about 0.17 square miles."},
+{"c": "Geography", "q": "Which U.S. state has the most coastline on the Great Lakes?", "a": "Michigan", "w": ["Ohio", "Wisconsin", "New York"], "f": "Michigan touches four of the five Great Lakes."},
+{"c": "Geography", "q": "Which is the only Great Lake entirely within the United States?", "a": "Lake Michigan", "w": ["Lake Superior", "Lake Erie", "Lake Huron"], "f": "The other four are shared with Canada."},
+{"c": "Geography", "q": "Which country is shaped like a boot?", "a": "Italy", "w": ["Greece", "Portugal", "Croatia"], "f": "Sicily sits right at the \"toe\"."},
+{"c": "Geography", "q": "What is the capital of New Zealand?", "a": "Wellington", "w": ["Auckland", "Christchurch", "Queenstown"], "f": "It's the southernmost capital of a sovereign country."},
+{"c": "Geography", "q": "Which country has the most time zones on its mainland?", "a": "Russia", "w": ["United States", "Canada", "China"], "f": "Russia spans 11 time zones."},
+{"c": "Geography", "q": "China, despite its size, uses how many official time zones?", "a": "One", "w": ["Three", "Five", "Two"], "f": "The whole country runs on Beijing time."},
+{"c": "Geography", "q": "Which U.S. state has no straight-line borders at all?", "a": "Hawaii", "w": ["Rhode Island", "Maine", "Delaware"], "f": "It's the only state made up entirely of islands."},
+{"c": "Geography", "q": "Four U.S. states meet at a single point. Which ones?", "a": "Arizona, Colorado, New Mexico and Utah", "w": ["Arizona, Nevada, Utah and Colorado", "Colorado, Kansas, Oklahoma and Texas", "Utah, Wyoming, Idaho and Nevada"], "f": "The spot is called Four Corners."},
+{"c": "Geography", "q": "Which country has more kangaroos than people?", "a": "Australia", "w": ["New Zealand", "Papua New Guinea", "Argentina"], "f": "Australia has more kangaroos than people."},
+{"c": "Geography", "q": "What is the coldest permanently inhabited town on Earth?", "a": "Oymyakon, Russia", "w": ["Fairbanks, Alaska", "Nuuk, Greenland", "Yellowknife, Canada"], "f": "Temperatures there have dropped below -90°F."},
+{"c": "Geography", "q": "Which country has the highest number of official languages?", "a": "Zimbabwe", "w": ["India", "Switzerland", "South Africa"], "f": "Zimbabwe recognizes 16 official languages."},
+{"c": "Geography", "q": "Which sea has no coastline?", "a": "Sargasso Sea", "w": ["Caspian Sea", "Coral Sea", "Baltic Sea"], "f": "It's defined by ocean currents in the North Atlantic."},
+{"c": "Geography", "q": "What is the longest river in the United States?", "a": "Missouri River", "w": ["Mississippi River", "Colorado River", "Ohio River"], "f": "It runs about 2,340 miles."},
+{"c": "Geography", "q": "Which U.S. state capital is the only one without a McDonald's?", "a": "Montpelier, Vermont", "w": ["Juneau, Alaska", "Pierre, South Dakota", "Augusta, Maine"], "f": "It's also the least populated state capital."},
+{"c": "Geography", "q": "Mount Kilimanjaro is in which country?", "a": "Tanzania", "w": ["Kenya", "Uganda", "Ethiopia"], "f": "It's the tallest freestanding mountain in the world."},
+{"c": "Geography", "q": "What is the name of the narrow strip of land connecting North and South America?", "a": "Isthmus of Panama", "w": ["Strait of Magellan", "Darien Gap", "Yucatán Peninsula"], "f": "The Panama Canal cuts right through it."},
+{"c": "Geography", "q": "Which U.S. state is the \"Land of 10,000 Lakes\"?", "a": "Minnesota", "w": ["Michigan", "Wisconsin", "Maine"], "f": "It actually has more than 11,000 lakes."},
+{"c": "Geography", "q": "Which country owns the Galápagos Islands?", "a": "Ecuador", "w": ["Peru", "Chile", "Colombia"], "f": "The islands sit about 600 miles off its coast."},
+{"c": "Food", "q": "What fruit is a cross between a pomelo and an orange?", "a": "Grapefruit", "w": ["Tangerine", "Lime", "Clementine"], "f": "It was first described in Barbados in the 1700s."},
+{"c": "Food", "q": "Which spice is the most expensive by weight?", "a": "Saffron", "w": ["Vanilla", "Cardamom", "Cinnamon"], "f": "Each crocus flower gives only three tiny threads."},
+{"c": "Food", "q": "What gives a carrot its orange color?", "a": "Beta-carotene", "w": ["Chlorophyll", "Lycopene", "Iron"], "f": "The same pigment gives pumpkins and sweet potatoes their color."},
+{"c": "Food", "q": "Before the 1600s, most cultivated carrots were…", "a": "Purple or yellow", "w": ["Orange", "Red", "White only"], "f": "Orange carrots became popular in the Netherlands in the 1600s."},
+{"c": "Food", "q": "Which nut is used to make marzipan?", "a": "Almond", "w": ["Cashew", "Hazelnut", "Pistachio"], "f": "Marzipan is mostly ground almonds and sugar."},
+{"c": "Food", "q": "What is the main ingredient in guacamole?", "a": "Avocado", "w": ["Tomatillo", "Lime", "Green pepper"], "f": "\"Guacamole\" comes from an Aztec word meaning avocado sauce."},
+{"c": "Food", "q": "Which country does gouda cheese come from?", "a": "Netherlands", "w": ["Belgium", "Denmark", "Germany"], "f": "It's named after the city of Gouda in South Holland."},
+{"c": "Food", "q": "Which food never spoils if stored properly?", "a": "Honey", "w": ["Rice", "Peanut butter", "Maple syrup"], "f": "Edible honey has been found in ancient Egyptian tombs."},
+{"c": "Food", "q": "What is tofu made from?", "a": "Soybeans", "w": ["Rice", "Chickpeas", "Wheat"], "f": "It's made by curdling soy milk, much like making cheese."},
+{"c": "Food", "q": "Which vegetable is used to make sauerkraut?", "a": "Cabbage", "w": ["Cucumber", "Turnip", "Onion"], "f": "\"Sauerkraut\" is German for \"sour cabbage\"."},
+{"c": "Food", "q": "Which chili pepper was certified the world's hottest in 2023?", "a": "Pepper X", "w": ["Carolina Reaper", "Ghost pepper", "Habanero"], "f": "It averages about 2.7 million Scoville heat units."},
+{"c": "Food", "q": "What is the \"Scoville scale\" used to measure?", "a": "The heat of chili peppers", "w": ["The ripeness of fruit", "The sugar in candy", "The sourness of lemons"], "f": "Pharmacist Wilbur Scoville created it in 1912."},
+{"c": "Food", "q": "What type of food is a \"Cavendish\"?", "a": "Banana", "w": ["Apple", "Potato", "Grape"], "f": "Almost all bananas sold in stores are Cavendish."},
+{"c": "Food", "q": "Which cheese is traditionally used on a classic margherita pizza?", "a": "Mozzarella", "w": ["Parmesan", "Provolone", "Ricotta"], "f": "The pizza's colors are meant to match the Italian flag."},
+{"c": "Food", "q": "Which fruit floats because it is about 25 percent air?", "a": "Apple", "w": ["Orange", "Banana", "Pear"], "f": "That's why bobbing for apples works."},
+{"c": "Food", "q": "In 2015, NASA astronauts ate the first food grown on the U.S. side of the space station. What was it?", "a": "Lettuce", "w": ["Potatoes", "Wheat", "Tomatoes"], "f": "NASA astronauts ate the first space-grown lettuce in 2015."},
+{"c": "Food", "q": "Which candy was named after a family's horse?", "a": "Snickers", "w": ["Milky Way", "Mars Bar", "Baby Ruth"], "f": "The Mars family named it after their favorite horse."},
+{"c": "Food", "q": "What is the main flavor in traditional Worcestershire sauce, besides vinegar?", "a": "Anchovies", "w": ["Mushrooms", "Garlic only", "Tomatoes"], "f": "The anchovies are fermented for months."},
+{"c": "Food", "q": "Which country produces the most coffee?", "a": "Brazil", "w": ["Colombia", "Vietnam", "Ethiopia"], "f": "Brazil grows about a third of the world's coffee."},
+{"c": "Food", "q": "Which nut comes from a tree that also grows a fruit called an \"apple\"?", "a": "Cashew", "w": ["Almond", "Walnut", "Macadamia"], "f": "The cashew nut hangs below the cashew apple."},
+{"c": "Food", "q": "What is the name for a pastry shaped like a crescent?", "a": "Croissant", "w": ["Brioche", "Danish", "Strudel"], "f": "The word is French for \"crescent\"."},
+{"c": "Food", "q": "Which spice comes from the bark of a tree?", "a": "Cinnamon", "w": ["Nutmeg", "Cloves", "Paprika"], "f": "The bark curls into sticks as it dries."},
+{"c": "Food", "q": "Nutmeg and which other spice come from the same fruit?", "a": "Mace", "w": ["Allspice", "Cloves", "Ginger"], "f": "Mace is the red lacy covering around the nutmeg seed."},
+{"c": "Food", "q": "What is the most popular pizza topping in the U.S.?", "a": "Pepperoni", "w": ["Sausage", "Mushrooms", "Extra cheese"], "f": "Americans eat billions of slices of pepperoni pizza each year."},
+{"c": "Food", "q": "Which fruit is technically a \"drupe\", like peaches and cherries?", "a": "Mango", "w": ["Strawberry", "Grape", "Orange"], "f": "Drupes have a single hard pit in the middle."},
+{"c": "Food", "q": "Which state produces the most maple syrup in the U.S.?", "a": "Vermont", "w": ["New York", "Maine", "New Hampshire"], "f": "Vermont makes about half of all U.S. maple syrup."},
+{"c": "Food", "q": "How many gallons of maple sap does it take to make one gallon of syrup?", "a": "About 40", "w": ["About 4", "About 10", "About 100"], "f": "The sap is boiled down until most of the water is gone."},
+{"c": "Food", "q": "Which fruit was once called a \"Chinese gooseberry\"?", "a": "Kiwifruit", "w": ["Lychee", "Star fruit", "Passion fruit"], "f": "New Zealand growers renamed it in the 1950s."},
+{"c": "Food", "q": "What are \"dried plums\" better known as?", "a": "Prunes", "w": ["Raisins", "Dates", "Figs"], "f": "Raisins are dried grapes."},
+{"c": "Food", "q": "What is the main ingredient in hummus?", "a": "Chickpeas", "w": ["Lentils", "Black beans", "Fava beans"], "f": "Chickpeas are also called garbanzo beans."},
+{"c": "Food", "q": "In which country did the potato originate?", "a": "Peru (Andes region)", "w": ["Ireland", "Germany", "Mexico"], "f": "People in the Andes were growing potatoes about 7,000 years ago."},
+{"c": "Food", "q": "What kind of food is \"pecorino\"?", "a": "Sheep's milk cheese", "w": ["A pasta shape", "A tomato sauce", "Cured ham"], "f": "\"Pecora\" is Italian for sheep."},
+{"c": "Food", "q": "Which vitamin do citrus fruits famously provide?", "a": "Vitamin C", "w": ["Vitamin D", "Vitamin B12", "Vitamin K"], "f": "Sailors once ate limes to prevent scurvy."},
+{"c": "Food", "q": "Which pasta's name means \"little worms\" in Italian?", "a": "Vermicelli", "w": ["Linguine", "Fusilli", "Orzo"], "f": "Linguine means \"little tongues\"."},
+{"c": "Food", "q": "Which pasta's name means \"little ears\"?", "a": "Orecchiette", "w": ["Farfalle", "Penne", "Rigatoni"], "f": "It's a specialty of Puglia in southern Italy."},
+{"c": "Food", "q": "Farfalle pasta is shaped like…", "a": "Bow ties or butterflies", "w": ["Shells", "Tubes", "Rice grains"], "f": "\"Farfalle\" means butterflies in Italian."},
+{"c": "Food", "q": "Which fruit is the main ingredient in a traditional Waldorf salad?", "a": "Apple", "w": ["Pear", "Grape", "Orange"], "f": "It was created at New York's Waldorf-Astoria hotel in the 1890s."},
+{"c": "Food", "q": "Caesar salad was invented in which country?", "a": "Mexico", "w": ["Italy", "United States", "Spain"], "f": "Restaurateur Caesar Cardini created it in Tijuana in the 1920s."},
+{"c": "Food", "q": "The Reuben sandwich traditionally uses which bread?", "a": "Rye", "w": ["Sourdough", "White", "Brioche"], "f": "It also has corned beef, Swiss cheese and sauerkraut."},
+{"c": "Food", "q": "\"Bananas Foster\" was created in which U.S. city?", "a": "New Orleans", "w": ["Miami", "Memphis", "Savannah"], "f": "It was invented at Brennan's restaurant in the 1950s."},
+{"c": "Food", "q": "Which seed is used to make tahini?", "a": "Sesame", "w": ["Sunflower", "Pumpkin", "Flax"], "f": "Tahini is a key ingredient in hummus."},
+{"c": "Food", "q": "Which country invented the sandwich-cookie Oreo?", "a": "United States", "w": ["United Kingdom", "Canada", "France"], "f": "Oreos first went on sale in 1912 in New York City."},
+{"c": "Food", "q": "What gives Earl Grey tea its flavor?", "a": "Bergamot orange", "w": ["Lavender", "Lemon peel", "Jasmine"], "f": "Bergamot is a fragrant citrus fruit."},
+{"c": "Food", "q": "Which grain is used to make traditional Japanese sake?", "a": "Rice", "w": ["Barley", "Wheat", "Millet"], "f": "Sake is sometimes called rice wine, but it's brewed more like beer."},
+{"c": "Food", "q": "Which Sardinian cheese famously contains live insect larvae?", "a": "Casu marzu", "w": ["Pecorino Romano", "Gorgonzola", "Fiore Sardo"], "f": "Its sale is restricted under food safety rules."},
+{"c": "Food", "q": "What is \"natto\"?", "a": "Fermented soybeans", "w": ["Seaweed snacks", "Rice crackers", "Pickled radish"], "f": "It's known in Japan for its strong smell and sticky strings."},
+{"c": "Food", "q": "What fruit is \"Hass\" a famous variety of?", "a": "Avocado", "w": ["Mango", "Pear", "Plum"], "f": "Almost all Hass avocados trace back to one tree in California."},
+{"c": "Science", "q": "What is the most abundant gas in Earth's atmosphere?", "a": "Nitrogen", "w": ["Oxygen", "Carbon dioxide", "Argon"], "f": "Nitrogen makes up about 78 percent of the air."},
+{"c": "Science", "q": "What is the hardest natural substance?", "a": "Diamond", "w": ["Quartz", "Titanium", "Granite"], "f": "Diamond is pure carbon arranged in a tight crystal."},
+{"c": "Science", "q": "What is the chemical symbol for gold?", "a": "Au", "w": ["Ag", "Gd", "Go"], "f": "It comes from \"aurum\", the Latin word for gold."},
+{"c": "Science", "q": "What is the chemical symbol for lead?", "a": "Pb", "w": ["Ld", "Le", "Pd"], "f": "It comes from the Latin \"plumbum\", which is also where \"plumber\" comes from."},
+{"c": "Science", "q": "Which element has the chemical symbol \"W\"?", "a": "Tungsten", "w": ["Vanadium", "Xenon", "Zinc"], "f": "Its other name, wolfram, gives it the W."},
+{"c": "Science", "q": "At what temperature are Celsius and Fahrenheit the same?", "a": "−40 degrees", "w": ["0 degrees", "−32 degrees", "100 degrees"], "f": "−40°C is exactly −40°F."},
+{"c": "Science", "q": "What is the only metal that is liquid at ordinary room temperature?", "a": "Mercury", "w": ["Gallium", "Cesium", "Lithium"], "f": "Gallium melts at about 86°F, so it melts in your hand."},
+{"c": "Science", "q": "About how long does sunlight take to reach Earth?", "a": "About 8 minutes", "w": ["About 8 seconds", "About 1 hour", "About 1 day"], "f": "The sun is about 93 million miles away."},
+{"c": "Science", "q": "What is the most common element in the universe?", "a": "Hydrogen", "w": ["Helium", "Oxygen", "Carbon"], "f": "About three quarters of normal matter is hydrogen."},
+{"c": "Science", "q": "What part of the plant cell is where photosynthesis happens?", "a": "Chloroplast", "w": ["Mitochondria", "Nucleus", "Cell wall"], "f": "Chloroplasts hold the green pigment chlorophyll."},
+{"c": "Science", "q": "Which blood type is known as the universal donor?", "a": "O negative", "w": ["AB positive", "A positive", "B negative"], "f": "It can be given to almost anyone in an emergency."},
+{"c": "Science", "q": "What does DNA stand for?", "a": "Deoxyribonucleic acid", "w": ["Dinucleic acid", "Deoxyamino acid", "Dynamic nuclear acid"], "f": "If uncoiled, the DNA in one human cell would stretch about 6 feet."},
+{"c": "Science", "q": "Which scientist came up with the three laws of motion?", "a": "Isaac Newton", "w": ["Galileo Galilei", "Albert Einstein", "Johannes Kepler"], "f": "He published them in 1687."},
+{"c": "Science", "q": "Which is heavier: a pound of feathers or a pound of bricks?", "a": "They weigh the same", "w": ["The bricks", "The feathers", "It depends on the altitude"], "f": "A pound is a pound."},
+{"c": "Science", "q": "Sound travels fastest through which of these?", "a": "Steel", "w": ["Air", "Water", "A vacuum"], "f": "Sound can't travel through a vacuum at all."},
+{"c": "Science", "q": "What is the pH of pure water?", "a": "7", "w": ["0", "10", "14"], "f": "Lower numbers are acidic and higher numbers are basic."},
+{"c": "Science", "q": "What gas do plants absorb from the air?", "a": "Carbon dioxide", "w": ["Oxygen", "Nitrogen", "Helium"], "f": "They release oxygen in return."},
+{"c": "Science", "q": "Lightning is about how hot?", "a": "About 5 times hotter than the sun's surface", "w": ["About as hot as a stove", "About as hot as lava", "About as hot as the sun's surface"], "f": "A bolt can reach about 50,000°F."},
+{"c": "Science", "q": "What do you call a scientist who studies fungi?", "a": "Mycologist", "w": ["Entomologist", "Ichthyologist", "Herpetologist"], "f": "Entomologists study insects, and ichthyologists study fish."},
+{"c": "Science", "q": "What does a \"herpetologist\" study?", "a": "Reptiles and amphibians", "w": ["Insects", "Birds", "Ancient writing"], "f": "\"Herpeton\" is Greek for a creeping animal."},
+{"c": "Science", "q": "What does an \"ornithologist\" study?", "a": "Birds", "w": ["Teeth", "Rocks", "Weather"], "f": "\"Ornis\" means bird in Greek."},
+{"c": "Science", "q": "What is the name for animals that are active at dawn and dusk?", "a": "Crepuscular", "w": ["Nocturnal", "Diurnal", "Arboreal"], "f": "Deer and rabbits are crepuscular."},
+{"c": "Science", "q": "What is the boiling point of water at sea level in Fahrenheit?", "a": "212°F", "w": ["100°F", "180°F", "232°F"], "f": "At high altitude it boils at a lower temperature."},
+{"c": "Science", "q": "Which gas gives balloons their lift and makes voices squeaky?", "a": "Helium", "w": ["Hydrogen", "Neon", "Nitrogen"], "f": "Sound travels faster through helium, which raises the pitch of your voice."},
+{"c": "Science", "q": "What is the study of earthquakes called?", "a": "Seismology", "w": ["Volcanology", "Meteorology", "Geodesy"], "f": "The Richter scale was created in 1935."},
+{"c": "Science", "q": "Which kind of rock forms from cooled lava or magma?", "a": "Igneous", "w": ["Sedimentary", "Metamorphic", "Limestone"], "f": "Granite and basalt are igneous rocks."},
+{"c": "Science", "q": "What causes the seasons on Earth?", "a": "The tilt of Earth's axis", "w": ["Earth's distance from the sun", "The moon's orbit", "Solar flares"], "f": "Earth is actually closest to the sun in early January."},
+{"c": "Science", "q": "What do bees collect to make honey?", "a": "Nectar", "w": ["Pollen", "Sap", "Dew"], "f": "A single bee makes about a twelfth of a teaspoon of honey in its lifetime."},
+{"c": "Space", "q": "Which planet has the most known moons?", "a": "Saturn", "w": ["Jupiter", "Uranus", "Neptune"], "f": "Saturn has well over 200 confirmed moons."},
+{"c": "Space", "q": "What is the hottest planet in our solar system?", "a": "Venus", "w": ["Mercury", "Mars", "Jupiter"], "f": "Its thick clouds trap heat, so it's hotter than Mercury."},
+{"c": "Space", "q": "Which planet spins on its side?", "a": "Uranus", "w": ["Neptune", "Saturn", "Mars"], "f": "It's tilted about 98 degrees, probably from an ancient collision."},
+{"c": "Space", "q": "What is the largest volcano in the solar system?", "a": "Olympus Mons", "w": ["Mauna Kea", "Mount Everest", "Maxwell Montes"], "f": "It's on Mars and about two and a half times the height of Everest."},
+{"c": "Space", "q": "What was the name of the first dog to orbit Earth?", "a": "Laika", "w": ["Belka", "Strelka", "Sputnik"], "f": "She flew aboard Sputnik 2 in 1957."},
+{"c": "Space", "q": "Who was the first person in space?", "a": "Yuri Gagarin", "w": ["Alan Shepard", "John Glenn", "Neil Armstrong"], "f": "He orbited Earth on April 12, 1961."},
+{"c": "Space", "q": "Who was the first American woman in space?", "a": "Sally Ride", "w": ["Mae Jemison", "Eileen Collins", "Christa McAuliffe"], "f": "She flew on the space shuttle Challenger in 1983."},
+{"c": "Space", "q": "What did Alan Shepard do on the Moon during Apollo 14?", "a": "Hit golf balls", "w": ["Plant a tree", "Play catch", "Ride a bike"], "f": "He used a makeshift six-iron."},
+{"c": "Space", "q": "How many people have walked on the Moon?", "a": "12", "w": ["6", "24", "3"], "f": "All of them walked on it between 1969 and 1972."},
+{"c": "Space", "q": "What is a light-year a measure of?", "a": "Distance", "w": ["Time", "Brightness", "Speed"], "f": "It's about 5.9 trillion miles."},
+{"c": "Space", "q": "Which planet has a day that lasts about 10 hours, the shortest in the solar system?", "a": "Jupiter", "w": ["Saturn", "Mercury", "Earth"], "f": "Jupiter spins so fast that it bulges at the equator."},
+{"c": "Space", "q": "What is the closest star to Earth after the sun?", "a": "Proxima Centauri", "w": ["Sirius", "Betelgeuse", "Polaris"], "f": "It's about 4.2 light-years away."},
+{"c": "Space", "q": "Footprints on the Moon could last millions of years. Why?", "a": "There's no wind or water to erase them", "w": ["The dust is magnetic", "The ground is frozen", "It's too dark"], "f": "Only tiny meteorites slowly wear them down."},
+{"c": "Space", "q": "Which planet would float in a giant bathtub of water?", "a": "Saturn", "w": ["Jupiter", "Neptune", "Uranus"], "f": "Saturn is less dense than water."},
+{"c": "Space", "q": "What is the nearest large spiral galaxy to the Milky Way?", "a": "Andromeda", "w": ["Triangulum", "Whirlpool", "Sombrero"], "f": "It's about 2.5 million light-years away."},
+{"c": "Space", "q": "What are the rings of Saturn mostly made of?", "a": "Ice and rock", "w": ["Gas", "Dust only", "Metal"], "f": "Some pieces are as small as sand grains and some are as big as houses."},
+{"c": "Space", "q": "What was Pluto reclassified as in 2006?", "a": "A dwarf planet", "w": ["A moon", "An asteroid", "A comet"], "f": "It's smaller than Earth's moon."},
+{"c": "Space", "q": "What is the name of NASA's rover that landed on Mars in 2021?", "a": "Perseverance", "w": ["Curiosity", "Opportunity", "Spirit"], "f": "It brought along a small helicopter named Ingenuity."},
+{"c": "Space", "q": "Which planet is known as the \"Red Planet\"?", "a": "Mars", "w": ["Venus", "Mercury", "Jupiter"], "f": "Iron oxide, or rust, in its soil gives it the color."},
+{"c": "Space", "q": "What is the Great Red Spot on Jupiter?", "a": "A giant storm", "w": ["A volcano", "A crater", "A frozen ocean"], "f": "It's wider than Earth and has lasted for centuries."},
+{"c": "Space", "q": "What year did humans first land on the Moon?", "a": "1969", "w": ["1965", "1972", "1959"], "f": "Apollo 11 landed on July 20, 1969."},
+{"c": "Inventions", "q": "What was the Super Soaker inventor's day job?", "a": "NASA engineer", "w": ["Plumber", "Toy store owner", "Firefighter"], "f": "Lonnie Johnson was working on a heat pump when he got the idea."},
+{"c": "Inventions", "q": "The microwave oven was invented after an engineer noticed what melted in his pocket?", "a": "A chocolate bar", "w": ["A crayon", "A candle", "A stick of gum"], "f": "Percy Spencer was working with radar equipment in 1945."},
+{"c": "Inventions", "q": "Which toy was originally sold as wallpaper cleaner?", "a": "Play-Doh", "w": ["Silly Putty", "Slime", "Gak"], "f": "Sales of the cleaner dropped as coal heating went away."},
+{"c": "Inventions", "q": "Silly Putty was invented while scientists were trying to make…", "a": "Synthetic rubber", "w": ["Glue", "Chewing gum", "Toothpaste"], "f": "It was a World War II project."},
+{"c": "Inventions", "q": "Who invented the World Wide Web?", "a": "Tim Berners-Lee", "w": ["Bill Gates", "Steve Jobs", "Vint Cerf"], "f": "He proposed it at CERN in 1989."},
+{"c": "Inventions", "q": "What were the first words Thomas Edison recorded on his phonograph?", "a": "\"Mary had a little lamb\"", "w": ["\"Hello, hello\"", "\"Testing, testing\"", "\"Can you hear me now?\""], "f": "He recorded the nursery rhyme in 1877."},
+{"c": "Inventions", "q": "Which everyday item was invented by a 15-year-old in 1873 to keep his ears warm?", "a": "Earmuffs", "w": ["Knit hats", "Scarves", "Hoodies"], "f": "Chester Greenwood of Farmington, Maine, patented them."},
+{"c": "Inventions", "q": "Velcro was inspired by…", "a": "Burrs stuck to a dog's fur", "w": ["Gecko feet", "Octopus suckers", "Spider webs"], "f": "Swiss engineer George de Mestral got the idea after a walk in the 1940s."},
+{"c": "Inventions", "q": "Who invented the first practical light bulb that lasted long enough to sell?", "a": "Thomas Edison", "w": ["Nikola Tesla", "Benjamin Franklin", "Alexander Graham Bell"], "f": "Others had made bulbs, but his lasted over 1,000 hours."},
+{"c": "Inventions", "q": "The first \"computer bug\" was literally…", "a": "A moth", "w": ["A beetle", "A cockroach", "A fly"], "f": "Grace Hopper's team found it stuck in a relay in 1947."},
+{"c": "Inventions", "q": "Post-it Notes came from a failed attempt to make…", "a": "A super-strong glue", "w": ["A new paper", "A tape measure", "A bookmark"], "f": "The weak glue turned out to be perfect for sticky notes."},
+{"c": "Inventions", "q": "What was the first product scanned with a barcode in a store?", "a": "A pack of chewing gum", "w": ["A can of soup", "A box of cereal", "A candy bar"], "f": "It was a pack of Wrigley's gum in Ohio in 1974."},
+{"c": "Inventions", "q": "Who invented the telephone?", "a": "Alexander Graham Bell", "w": ["Thomas Edison", "Samuel Morse", "Guglielmo Marconi"], "f": "He patented it in 1876."},
+{"c": "Inventions", "q": "What did the inventor of the Pringles can request when he died?", "a": "To be buried in one", "w": ["To have a Pringles statue", "Free chips for his family", "A chip-shaped tombstone"], "f": "Some of Fredric Baur's ashes were buried in a Pringles can."},
+{"c": "Inventions", "q": "Which kitchen item was invented by a woman who was tired of dirty dishes in 1886?", "a": "The dishwasher", "w": ["The toaster", "The blender", "The microwave"], "f": "Josephine Cochrane built it to stop servants from chipping her china."},
+{"c": "Inventions", "q": "Which common item did Benjamin Franklin invent?", "a": "Bifocal glasses", "w": ["The steam engine", "The stopwatch", "The fountain pen"], "f": "He also invented the lightning rod and the Franklin stove."},
+{"c": "Inventions", "q": "Which board game was originally created to teach the dangers of land monopolies?", "a": "Monopoly (The Landlord's Game)", "w": ["The Game of Life", "Risk", "Clue"], "f": "Lizzie Magie patented it in 1904."},
+{"c": "Inventions", "q": "The first video game console sold for homes was the…", "a": "Magnavox Odyssey", "w": ["Atari 2600", "Nintendo Entertainment System", "ColecoVision"], "f": "It came out in 1972."},
+{"c": "Inventions", "q": "What was the first item sold on eBay?", "a": "A broken laser pointer", "w": ["A baseball card", "A Beanie Baby", "A used book"], "f": "It sold for about $14 in 1995."},
+{"c": "Inventions", "q": "The Rubik's Cube was invented in which country?", "a": "Hungary", "w": ["Japan", "Germany", "Russia"], "f": "Ernő Rubik built it in 1974 to teach 3D geometry."},
+{"c": "Inventions", "q": "Which material was invented by accident when a chemist spilled a flask in 1903?", "a": "Safety glass", "w": ["Plastic wrap", "Nylon", "Teflon"], "f": "The flask shattered but held its shape thanks to a plastic coating inside."},
+{"c": "Inventions", "q": "Teflon, the nonstick coating, was discovered by accident while working on…", "a": "Refrigerator gases", "w": ["Rocket fuel", "Hair spray", "Paint"], "f": "Roy Plunkett found it in 1938."},
+{"c": "Inventions", "q": "Bubble gum's classic pink color came about because…", "a": "Pink was the only dye on hand", "w": ["Kids voted for it", "It matched strawberries", "It hid the gum's flavor"], "f": "Walter Diemer made the first batch in 1928."},
+{"c": "Inventions", "q": "Which of these toys got its U.S. patent first?", "a": "The Slinky", "w": ["The hula hoop", "The Frisbee", "They were all patented the same year"], "f": "The Slinky's patent came in 1947."},
+{"c": "Inventions", "q": "Which product was first marketed as \"Brad's Drink\"?", "a": "Pepsi", "w": ["Coca-Cola", "Dr Pepper", "7 Up"], "f": "Pharmacist Caleb Bradham created it in North Carolina in 1893."},
+{"c": "Inventions", "q": "Which soda was originally called \"Bib-Label Lithiated Lemon-Lime Soda\"?", "a": "7 Up", "w": ["Sprite", "Sierra Mist", "Mountain Dew"], "f": "It actually contained a mood-stabilizing drug, lithium, until 1948."},
+{"c": "Inventions", "q": "Coca-Cola was first sold as…", "a": "A medicine", "w": ["A cocktail mixer", "A cleaning product", "A breakfast drink"], "f": "Pharmacist John Pemberton created it in Atlanta in 1886."},
+{"c": "Tech", "q": "What does \"Wi-Fi\" stand for?", "a": "Nothing, it's just a brand name", "w": ["Wireless Fidelity", "Wide Field", "Wireless Fiber"], "f": "A branding firm picked the name because it sounded like \"hi-fi\"."},
+{"c": "Tech", "q": "What does \"CAPTCHA\" test for?", "a": "Whether you're a human or a computer", "w": ["Your typing speed", "Your eyesight", "Your memory"], "f": "It stands for a long phrase about telling computers and humans apart."},
+{"c": "Tech", "q": "What was the name of the first website ever, still online today?", "a": "info.cern.ch", "w": ["google.com", "amazon.com", "yahoo.com"], "f": "Tim Berners-Lee published it in 1991."},
+{"c": "Tech", "q": "The \"Bluetooth\" name comes from…", "a": "A Viking king", "w": ["A dentist", "A blue tooth fairy", "A cartoon character"], "f": "King Harald Bluetooth united parts of Denmark and Norway, much as the tech unites devices."},
+{"c": "Tech", "q": "The Bluetooth logo is made from…", "a": "The king's initials in runes", "w": ["A lightning bolt", "A stylized tooth", "A letter B and a wave"], "f": "It combines the runes for H and B."},
+{"c": "Tech", "q": "What does the \"www\" in a web address stand for?", "a": "World Wide Web", "w": ["Wide World Web", "Web World Wide", "World Web Window"], "f": "It's just a naming convention, and many sites work without it."},
+{"c": "Tech", "q": "Who co-founded Apple with Steve Jobs and designed its first computer?", "a": "Steve Wozniak", "w": ["Bill Gates", "Paul Allen", "Tim Cook"], "f": "The Apple I sold for $666.66 in 1976."},
+{"c": "Tech", "q": "What was Amazon originally?", "a": "An online bookstore", "w": ["An auction site", "A search engine", "A music store"], "f": "Jeff Bezos started it in his garage in 1994."},
+{"c": "Tech", "q": "What was the original name of the company that became Nintendo?", "a": "A playing card company", "w": ["A toy train maker", "A TV maker", "A candy company"], "f": "Nintendo started making hanafuda cards in 1889."},
+{"c": "Tech", "q": "Which company made the first commercially successful smartphone with a touchscreen keyboard, launched in 2007?", "a": "Apple", "w": ["BlackBerry", "Nokia", "Samsung"], "f": "The iPhone went on sale in June 2007."},
+{"c": "Tech", "q": "How much did the first 1 GB hard drive weigh in 1980?", "a": "About 550 pounds", "w": ["About 5 pounds", "About 50 pounds", "About half a pound"], "f": "The IBM 3380 was the size of a refrigerator."},
+{"c": "Tech", "q": "What does \"PDF\" stand for?", "a": "Portable Document Format", "w": ["Printed Data File", "Public Document File", "Page Display Format"], "f": "Adobe introduced it in 1993."},
+{"c": "Tech", "q": "The first YouTube video was filmed at…", "a": "A zoo", "w": ["A beach", "A kitchen", "A skate park"], "f": "\"Me at the zoo\" was uploaded in April 2005."},
+{"c": "Tech", "q": "What year was the first text message sent?", "a": "1992", "w": ["1985", "1999", "2001"], "f": "It said \"Merry Christmas\"."},
+{"c": "Tech", "q": "What does the \"USB\" in USB stand for?", "a": "Universal Serial Bus", "w": ["United System Board", "Unified Signal Box", "Universal Storage Base"], "f": "It first appeared in 1996."},
+{"c": "Tech", "q": "Which famous video game character was first called \"Jumpman\"?", "a": "Mario", "w": ["Sonic", "Pac-Man", "Link"], "f": "He made his debut in Donkey Kong in 1981."},
+{"c": "Tech", "q": "Pac-Man's design was inspired by…", "a": "A pizza with a slice missing", "w": ["A cookie", "A coin", "A ghost"], "f": "Creator Toru Iwatani said the idea came while eating pizza."},
+{"c": "Tech", "q": "What does \"emoji\" mean in Japanese?", "a": "Picture character", "w": ["Emotion icon", "Smile face", "Small image"], "f": "The resemblance to the word \"emotion\" is a coincidence."},
+{"c": "Tech", "q": "What is the most common password, year after year, in leaked data?", "a": "123456", "w": ["password", "qwerty", "iloveyou"], "f": "It's also one of the fastest to crack."},
+{"c": "Sports", "q": "How many dimples does a regulation golf ball have, roughly?", "a": "300 to 500", "w": ["50 to 100", "1,000 or more", "Exactly 72"], "f": "The dimples help the ball fly about twice as far."},
+{"c": "Sports", "q": "What is the only sport to have been played on the Moon?", "a": "Golf", "w": ["Baseball", "Frisbee", "Soccer"], "f": "Alan Shepard hit two golf balls in 1971."},
+{"c": "Sports", "q": "Which sport was invented by a YMCA instructor using peach baskets?", "a": "Basketball", "w": ["Volleyball", "Softball", "Handball"], "f": "James Naismith created it in Springfield, Massachusetts, in 1891."},
+{"c": "Sports", "q": "Volleyball was invented in which state?", "a": "Massachusetts", "w": ["New York", "California", "Ohio"], "f": "William Morgan created it in Holyoke in 1895 and called it \"mintonette\"."},
+{"c": "Sports", "q": "How long is a marathon?", "a": "26.2 miles", "w": ["24 miles", "25 miles", "30 miles"], "f": "The extra 0.2 miles came from the 1908 London Olympics route."},
+{"c": "Sports", "q": "In bowling, what is three strikes in a row called?", "a": "A turkey", "w": ["A hat trick", "A triple", "A hambone"], "f": "Hambone is four in a row."},
+{"c": "Sports", "q": "What is the diameter of a basketball hoop?", "a": "18 inches", "w": ["12 inches", "24 inches", "16 inches"], "f": "A basketball is about 9.5 inches across, so it almost fits twice."},
+{"c": "Sports", "q": "In which sport would you perform a \"Fosbury Flop\"?", "a": "High jump", "w": ["Diving", "Gymnastics", "Pole vault"], "f": "Dick Fosbury used it to win Olympic gold in 1968."},
+{"c": "Sports", "q": "How many players are on the field for one team in a baseball game?", "a": "Nine", "w": ["Ten", "Eleven", "Eight"], "f": "The designated hitter bats but doesn't field."},
+{"c": "Sports", "q": "What color is the center of an archery target?", "a": "Gold", "w": ["Red", "Black", "Blue"], "f": "Hitting the center is called a \"bullseye\"."},
+{"c": "Sports", "q": "Which sport uses the terms \"love\", \"deuce\" and \"advantage\"?", "a": "Tennis", "w": ["Badminton", "Squash", "Table tennis"], "f": "\"Love\" may come from the French \"l'oeuf\", meaning egg, for zero."},
+{"c": "Sports", "q": "How long is an Olympic swimming pool?", "a": "50 meters", "w": ["25 meters", "100 meters", "75 meters"], "f": "It holds about 660,000 gallons of water."},
+{"c": "Sports", "q": "Which country invented ice hockey in its modern form?", "a": "Canada", "w": ["United States", "Sweden", "Russia"], "f": "The first organized indoor game was played in Montreal in 1875."},
+{"c": "Sports", "q": "Before 1859, baseball umpires sometimes sat in…", "a": "Rocking chairs", "w": ["Trees", "The stands", "Horse carts"], "f": "Early umpires were often gentlemen who watched from comfy seats."},
+{"c": "Sports", "q": "How many holes are on a standard golf course?", "a": "18", "w": ["9", "12", "21"], "f": "The number was standardized at St Andrews in Scotland in 1764."},
+{"c": "Sports", "q": "What are the five Olympic rings' colors?", "a": "Blue, yellow, black, green and red", "w": ["Red, white, blue, green and gold", "Purple, yellow, black, green and red", "Blue, orange, black, green and red"], "f": "At least one of those colors, plus the white background, appears on every flag."},
+{"c": "Sports", "q": "Which sport's ball is the largest?", "a": "Basketball", "w": ["Soccer ball", "Volleyball", "Water polo ball"], "f": "A basketball is about 29.5 inches around."},
+{"c": "Sports", "q": "In horse racing, what is the \"Triple Crown\" made up of?", "a": "Kentucky Derby, Preakness and Belmont", "w": ["Kentucky Derby, Breeders' Cup and Belmont", "Preakness, Travers and Belmont", "Kentucky Derby, Preakness and Travers"], "f": "Only 13 horses have won it."},
+{"c": "Sports", "q": "What do you call a score of one under par on a golf hole?", "a": "A birdie", "w": ["An eagle", "A bogey", "An albatross"], "f": "Two under is an eagle, and three under is an albatross."},
+{"c": "Sports", "q": "Which sport is played at Wimbledon?", "a": "Tennis", "w": ["Cricket", "Golf", "Croquet"], "f": "It's the oldest tennis tournament in the world."},
+{"c": "Sports", "q": "What is the only Grand Slam tennis tournament played on clay?", "a": "French Open", "w": ["Wimbledon", "U.S. Open", "Australian Open"], "f": "Clay courts slow the ball down and make the bounce higher."},
+{"c": "Sports", "q": "What is a \"googly\" in cricket?", "a": "A tricky type of bowled ball", "w": ["A dropped catch", "A fast run", "A broken bat"], "f": "It spins the opposite way from what the batter expects."},
+{"c": "Sports", "q": "The Stanley Cup is the trophy for which sport?", "a": "Ice hockey", "w": ["Lacrosse", "Rowing", "Curling"], "f": "Every member of the winning team gets a day with the cup."},
+{"c": "Sports", "q": "How many points is a touchdown worth in American football?", "a": "6", "w": ["7", "3", "5"], "f": "The extra point after makes it 7."},
+{"c": "Sports", "q": "Which country is credited with inventing golf?", "a": "Scotland", "w": ["England", "Ireland", "Netherlands"], "f": "The Old Course at St Andrews dates back to the 1400s."},
+{"c": "Body", "q": "How many bones are in the adult human body?", "a": "206", "w": ["186", "256", "300"], "f": "Babies are born with around 270, and some fuse as they grow."},
+{"c": "Body", "q": "What is the smallest bone in the human body?", "a": "The stirrup (stapes) in the ear", "w": ["The pinky toe bone", "The kneecap", "A finger bone"], "f": "It's about the size of a grain of rice."},
+{"c": "Body", "q": "What is the largest organ of the human body?", "a": "Skin", "w": ["Liver", "Lungs", "Brain"], "f": "An adult's skin weighs about 8 pounds."},
+{"c": "Body", "q": "Which part of the body has the most sweat glands?", "a": "The soles of the feet", "w": ["The armpits", "The forehead", "The back"], "f": "Each foot has about 250,000 sweat glands."},
+{"c": "Body", "q": "About how many times does the human heart beat in a day?", "a": "About 100,000", "w": ["About 10,000", "About 1,000,000", "About 50,000"], "f": "That's about 35 million beats a year."},
+{"c": "Body", "q": "Which organ can regrow itself even after part of it is removed?", "a": "Liver", "w": ["Heart", "Kidney", "Spleen"], "f": "It can regrow to its normal size within weeks."},
+{"c": "Body", "q": "What is the hardest substance in the human body?", "a": "Tooth enamel", "w": ["Bone", "Fingernail", "Cartilage"], "f": "Enamel is mostly a mineral called hydroxyapatite."},
+{"c": "Body", "q": "How many taste buds does the average person have?", "a": "About 10,000", "w": ["About 100", "About 1,000", "About 1,000,000"], "f": "They get replaced about every two weeks."},
+{"c": "Body", "q": "What percentage of the human body is water, roughly?", "a": "About 60 percent", "w": ["About 30 percent", "About 90 percent", "About 45 percent"], "f": "Your brain and heart are about 73 percent water."},
+{"c": "Body", "q": "How long are an adult's blood vessels, laid end to end?", "a": "About 60,000 miles", "w": ["About 600 miles", "About 6,000 miles", "About 6 miles"], "f": "That's enough to circle the Earth more than twice."},
+{"c": "Body", "q": "Which blood cells fight infection?", "a": "White blood cells", "w": ["Red blood cells", "Platelets", "Plasma cells only"], "f": "Red cells carry oxygen, and platelets help blood clot."},
+{"c": "Body", "q": "What is the medical name for the kneecap?", "a": "Patella", "w": ["Tibia", "Fibula", "Femur"], "f": "The femur, in the thigh, is the body's longest bone."},
+{"c": "Body", "q": "What is the longest bone in the human body?", "a": "Femur", "w": ["Tibia", "Humerus", "Spine"], "f": "It's about a quarter of your height."},
+{"c": "Body", "q": "Your \"funny bone\" is actually a…", "a": "Nerve", "w": ["Bone", "Tendon", "Muscle"], "f": "The ulnar nerve runs close to the skin at the elbow."},
+{"c": "Body", "q": "How often do humans blink, on average?", "a": "About 15 to 20 times a minute", "w": ["About twice a minute", "About 100 times a minute", "About once an hour"], "f": "That's around 15,000 blinks a day."},
+{"c": "Body", "q": "Which sense is most closely linked to memory?", "a": "Smell", "w": ["Sight", "Hearing", "Touch"], "f": "Smell signals go straight to brain areas tied to memory and emotion."},
+{"c": "Body", "q": "What color is human blood inside your veins?", "a": "Dark red", "w": ["Blue", "Purple", "Bright pink"], "f": "Veins only look blue because of how light passes through skin."},
+{"c": "Body", "q": "Humans share about what percentage of their DNA with chimpanzees?", "a": "About 98 percent", "w": ["About 50 percent", "About 75 percent", "About 60 percent"], "f": "We share about 60 percent with bananas."},
+{"c": "Body", "q": "Where in the body is the smallest muscle?", "a": "The ear", "w": ["The eye", "The toe", "The finger"], "f": "The stapedius steadies the smallest bone in the body."},
+{"c": "Nature", "q": "What is the tallest type of tree in the world?", "a": "Coast redwood", "w": ["Giant sequoia", "Douglas fir", "Eucalyptus"], "f": "The tallest known one, Hyperion, is about 380 feet tall."},
+{"c": "Nature", "q": "What is the largest tree by volume in the world?", "a": "General Sherman (a giant sequoia)", "w": ["Hyperion (a coast redwood)", "The Major Oak", "Pando"], "f": "It stands in Sequoia National Park in California."},
+{"c": "Nature", "q": "Pando, in Utah, is a giant connected colony of which tree?", "a": "Quaking aspen", "w": ["Oak", "Pine", "Maple"], "f": "It's one of the heaviest living things, with about 47,000 stems sharing one root system."},
+{"c": "Nature", "q": "What is the world's largest flower?", "a": "Rafflesia arnoldii", "w": ["Sunflower", "Titan arum", "Lotus"], "f": "It can be 3 feet across and smells like rotting meat."},
+{"c": "Nature", "q": "Which plant can grow up to 35 inches in a single day?", "a": "Bamboo", "w": ["Kelp", "Corn", "Ivy"], "f": "Some species are the fastest-growing plants on Earth."},
+{"c": "Nature", "q": "What are the colorful leaves of a poinsettia actually?", "a": "Bracts, which are modified leaves", "w": ["Petals", "Flowers", "Seeds"], "f": "The real flowers are the tiny yellow buds in the middle."},
+{"c": "Nature", "q": "Which flower's name means \"eye of the day\"?", "a": "Daisy", "w": ["Sunflower", "Tulip", "Rose"], "f": "It closes at night and opens in the morning."},
+{"c": "Nature", "q": "Which tree's leaves turn bright gold all at once in the fall and are known as a \"living fossil\"?", "a": "Ginkgo", "w": ["Maple", "Birch", "Aspen"], "f": "Ginkgo trees have barely changed in about 200 million years."},
+{"c": "Nature", "q": "What do you call a scientist who studies trees and wood?", "a": "Dendrologist", "w": ["Ichthyologist", "Lepidopterist", "Xylophonist"], "f": "\"Dendron\" is Greek for tree."},
+{"c": "Nature", "q": "Which cloud type is the tallest and brings thunderstorms?", "a": "Cumulonimbus", "w": ["Cirrus", "Stratus", "Altostratus"], "f": "Its top can reach more than 10 miles up."},
+{"c": "Nature", "q": "What is the name for a rainbow seen at night by moonlight?", "a": "Moonbow", "w": ["Starbow", "Nightbow", "Lunarc"], "f": "It often looks white to the human eye."},
+{"c": "Nature", "q": "Which U.S. state gets the most tornadoes, on average?", "a": "Texas", "w": ["Kansas", "Oklahoma", "Nebraska"], "f": "Its size helps, but it has lots of storms too."},
+{"c": "Nature", "q": "What is the fastest wind speed ever recorded on Earth's surface, not counting tornadoes?", "a": "About 253 mph", "w": ["About 100 mph", "About 180 mph", "About 400 mph"], "f": "It was recorded during Cyclone Olivia in Australia in 1996."},
+{"c": "Nature", "q": "What is it called when warm Pacific Ocean water changes weather around the world?", "a": "El Niño", "w": ["La Niña", "The Gulf Stream", "The Jet Stream"], "f": "\"El Niño\" means \"the boy\", a reference to the Christ child, since it peaks around Christmas."},
+{"c": "Nature", "q": "What percentage of Earth's water is fresh water?", "a": "About 3 percent", "w": ["About 30 percent", "About 50 percent", "About 10 percent"], "f": "Most of that is frozen in ice caps and glaciers."},
+{"c": "Nature", "q": "What are \"sprites\" in weather?", "a": "Flashes of light high above thunderstorms", "w": ["Tiny tornadoes", "Ice crystals", "Sun dogs"], "f": "They're usually red and last only milliseconds."},
+{"c": "Nature", "q": "Which kind of tree produces maple syrup most commonly?", "a": "Sugar maple", "w": ["Red oak", "Silver birch", "White pine"], "f": "You can also tap red and black maples."},
+{"c": "Nature", "q": "Which ocean animal is the largest animal ever known?", "a": "Blue whale", "w": ["Megalodon", "Whale shark", "Giant squid"], "f": "A blue whale's heart is about the size of a small car."},
+{"c": "Nature", "q": "What is the largest fish in the world?", "a": "Whale shark", "w": ["Great white shark", "Blue whale", "Manta ray"], "f": "Blue whales are mammals, not fish."},
+{"c": "Nature", "q": "What color is the sea in a \"red tide\"?", "a": "Reddish-brown", "w": ["Bright blue", "Green", "Black"], "f": "It's caused by blooms of tiny algae, some of them toxic."},
+{"c": "Nature", "q": "What is the Great Barrier Reef made of?", "a": "Coral", "w": ["Rock", "Sand", "Sponges"], "f": "It's the largest structure made by living things."},
+{"c": "Nature", "q": "What causes ocean tides?", "a": "Mostly the Moon's gravity", "w": ["Wind", "Earth's spin only", "Underwater volcanoes"], "f": "The sun has a smaller effect too."},
+{"c": "Nature", "q": "Which body of water is the largest lake in the world by area?", "a": "Caspian Sea", "w": ["Lake Superior", "Lake Victoria", "Lake Baikal"], "f": "Despite its name, it's usually classed as a lake."},
+{"c": "Nature", "q": "Which lake holds the most fresh water in the world?", "a": "Lake Baikal", "w": ["Lake Superior", "Lake Tanganyika", "Lake Michigan"], "f": "It holds about 20 percent of Earth's unfrozen fresh water."},
+{"c": "Everyday", "q": "What is the most common color for a car worldwide?", "a": "White", "w": ["Black", "Silver", "Red"], "f": "White has led global car color rankings for years."},
+{"c": "Everyday", "q": "How many squares are on a standard chessboard?", "a": "64", "w": ["81", "100", "48"], "f": "There are 32 pieces at the start, 16 per side."},
+{"c": "Everyday", "q": "In a standard deck of cards, which king has no mustache?", "a": "King of Hearts", "w": ["King of Spades", "King of Clubs", "King of Diamonds"], "f": "He's also called the \"suicide king\" because his sword seems to go through his head."},
+{"c": "Everyday", "q": "How many dots are there on a standard pair of dice, in total?", "a": "42", "w": ["36", "21", "48"], "f": "Each die has 21 dots, and opposite sides add up to 7."},
+{"c": "Everyday", "q": "On a standard die, the numbers on opposite faces always add up to…", "a": "7", "w": ["6", "8", "12"], "f": "This has been the rule since ancient times."},
+{"c": "Everyday", "q": "How many keys are on a standard piano?", "a": "88", "w": ["76", "100", "64"], "f": "52 are white and 36 are black."},
+{"c": "Everyday", "q": "Which colors make up a classic barber pole?", "a": "Red, white and blue", "w": ["Red and green", "Black and gold", "Green and white"], "f": "In Europe, poles are often just red and white."},
+{"c": "Everyday", "q": "How many sides does a stop sign have?", "a": "Eight", "w": ["Six", "Seven", "Ten"], "f": "U.S. stop signs have been red since 1954. Before that, many were yellow."},
+{"c": "Everyday", "q": "What is the shape of a \"yield\" sign in the U.S.?", "a": "Upside-down triangle", "w": ["Diamond", "Circle", "Pentagon"], "f": "It's the only sign shaped like that."},
+{"c": "Everyday", "q": "Which school bus color is it officially called?", "a": "National School Bus Glossy Yellow", "w": ["Sunflower Yellow", "Safety Yellow", "Bus Gold"], "f": "Yellow was chosen because it's easy to see in early morning light."},
+{"c": "Everyday", "q": "How many pennies are in a roll of pennies?", "a": "50", "w": ["25", "100", "40"], "f": "A roll of quarters has 40 coins."},
+{"c": "Everyday", "q": "Whose face is on the U.S. $100 bill?", "a": "Benjamin Franklin", "w": ["George Washington", "Alexander Hamilton", "Ulysses S. Grant"], "f": "Franklin was never president."},
+{"c": "Everyday", "q": "Whose face is on the U.S. $50 bill?", "a": "Ulysses S. Grant", "w": ["Andrew Jackson", "Abraham Lincoln", "Benjamin Franklin"], "f": "Grant led Union forces in the Civil War."},
+{"c": "Everyday", "q": "What is the \"ridged edge\" on a quarter called?", "a": "Reeding", "w": ["Beading", "Ribbing", "Fluting"], "f": "It was added to stop people from shaving silver off coins."},
+{"c": "Everyday", "q": "How many ridges are on the edge of a U.S. quarter?", "a": "119", "w": ["50", "200", "88"], "f": "A dime has 118."},
+{"c": "Everyday", "q": "What is the most common letter in English words?", "a": "E", "w": ["A", "T", "S"], "f": "The next most common are T and A."},
+{"c": "Everyday", "q": "Which letter starts the most words in English?", "a": "S", "w": ["T", "A", "C"], "f": "The letter X starts the fewest."},
+{"c": "Everyday", "q": "What do the letters \"SOS\" stand for?", "a": "Nothing, it's an easy Morse pattern", "w": ["Save our ship", "Save our souls", "Send our support"], "f": "People later made up meanings to fit the letters."},
+{"c": "Everyday", "q": "What color is a \"black box\" flight recorder actually painted?", "a": "Bright orange", "w": ["Black", "Yellow", "Red"], "f": "The bright color makes it easier to find after a crash."},
+{"c": "Everyday", "q": "What is the name of the plastic piece that holds a pizza box lid off the pizza?", "a": "Pizza saver", "w": ["Box tent", "Lid stand", "Pizza table"], "f": "It was patented in 1985."},
+{"c": "Everyday", "q": "How many grooves does a standard vinyl record have on each side?", "a": "One", "w": ["Hundreds", "About 50", "One per song"], "f": "It's a single spiral groove from the edge to the center."},
+{"c": "Everyday", "q": "Most clocks in ads show which time?", "a": "10:10", "w": ["12:00", "3:00", "9:15"], "f": "The hands frame the brand logo and look like a smile."},
+{"c": "Everyday", "q": "In a standard Monopoly game, which property costs the most?", "a": "Boardwalk", "w": ["Park Place", "Marvin Gardens", "Illinois Avenue"], "f": "It costs $400."},
+{"c": "Everyday", "q": "Which Monopoly token was retired in 2013 to make way for a cat?", "a": "The iron", "w": ["The thimble", "The boot", "The wheelbarrow"], "f": "Fans voted in the cat."},
+{"c": "Everyday", "q": "How many pieces are in a standard set of dominoes, double-six?", "a": "28", "w": ["36", "24", "32"], "f": "Each pairing of 0 to 6 appears exactly once."},
+{"c": "Everyday", "q": "Which color is the \"1\" ball in pool?", "a": "Yellow", "w": ["Red", "Blue", "Purple"], "f": "The 8 ball is black, and the 2 ball is blue."},
+{"c": "Everyday", "q": "How many letters are in the Hawaiian alphabet?", "a": "13", "w": ["26", "18", "21"], "f": "It has five vowels and eight consonants, including the ʻokina."},
+{"c": "Arts", "q": "Which artist cut off part of his own ear?", "a": "Vincent van Gogh", "w": ["Pablo Picasso", "Claude Monet", "Salvador Dalí"], "f": "He sold very few paintings during his lifetime."},
+{"c": "Arts", "q": "The Mona Lisa hangs in which museum?", "a": "The Louvre", "w": ["The Uffizi", "The Prado", "The Met"], "f": "It was stolen in 1911 and missing for two years."},
+{"c": "Arts", "q": "Who painted the ceiling of the Sistine Chapel?", "a": "Michelangelo", "w": ["Raphael", "Leonardo da Vinci", "Botticelli"], "f": "It took him about four years, mostly painting standing up, not lying down."},
+{"c": "Arts", "q": "What is the best-selling novel series of all time?", "a": "Harry Potter", "w": ["The Lord of the Rings", "Goosebumps", "Nancy Drew"], "f": "More than 600 million copies have been sold."},
+{"c": "Arts", "q": "What was Dr. Seuss's real first name?", "a": "Theodor", "w": ["Samuel", "Seymour", "Thomas"], "f": "He was born Theodor Seuss Geisel in Springfield, Massachusetts."},
+{"c": "Arts", "q": "\"Green Eggs and Ham\" was written on a bet that the author couldn't use only how many different words?", "a": "50", "w": ["100", "25", "200"], "f": "His publisher bet him $50 that he couldn't do it."},
+{"c": "Arts", "q": "What does the \"A. A.\" in A. A. Milne stand for?", "a": "Alan Alexander", "w": ["Arthur Albert", "Andrew Allen", "Alfred Arthur"], "f": "He named Christopher Robin after his real son."},
+{"c": "Arts", "q": "Which author created Sherlock Holmes?", "a": "Arthur Conan Doyle", "w": ["Agatha Christie", "Edgar Allan Poe", "Charles Dickens"], "f": "Doyle was a medical doctor."},
+{"c": "Arts", "q": "Who wrote \"Frankenstein\"?", "a": "Mary Shelley", "w": ["Bram Stoker", "Emily Brontë", "Jane Austen"], "f": "She started it at age 18 during a ghost-story contest."},
+{"c": "Arts", "q": "In \"Frankenstein\", Frankenstein is the name of…", "a": "The scientist", "w": ["The monster", "The village", "The castle"], "f": "The creature is never given a name."},
+{"c": "Arts", "q": "How many symphonies did Beethoven complete?", "a": "9", "w": ["5", "12", "7"], "f": "He wrote the Ninth while almost completely deaf."},
+{"c": "Arts", "q": "Which instrument has 47 strings and seven pedals?", "a": "Concert harp", "w": ["Piano", "Cello", "Sitar"], "f": "The pedals change the pitch of strings."},
+{"c": "Arts", "q": "What is the highest female singing voice?", "a": "Soprano", "w": ["Alto", "Mezzo-soprano", "Contralto"], "f": "The lowest is contralto."},
+{"c": "Arts", "q": "Which famous composer was a child prodigy who wrote his first music at age 5?", "a": "Mozart", "w": ["Bach", "Beethoven", "Chopin"], "f": "He wrote over 600 works before dying at 35."},
+{"c": "Arts", "q": "Which movie was the first full-length animated feature from Disney?", "a": "Snow White and the Seven Dwarfs", "w": ["Pinocchio", "Fantasia", "Bambi"], "f": "It premiered in 1937."},
+{"c": "Arts", "q": "Which was the first feature-length film made entirely with computer animation?", "a": "Toy Story", "w": ["Shrek", "A Bug's Life", "Antz"], "f": "It came out in 1995."},
+{"c": "Arts", "q": "The famous \"Hollywood\" sign originally said…", "a": "Hollywoodland", "w": ["Hollywood Hills", "Holly Wood", "Hollywood City"], "f": "It was an ad for a housing development in 1923."},
+{"c": "Arts", "q": "What was the first movie to win the Academy Award for Best Picture?", "a": "Wings", "w": ["Casablanca", "Gone with the Wind", "Sunrise"], "f": "It won at the first ceremony in 1929."},
+{"c": "Arts", "q": "Which movie has the line \"Life was like a box of chocolates\"?", "a": "Forrest Gump", "w": ["Big", "The Green Mile", "Cast Away"], "f": "Tom Hanks won his second Oscar in a row for it."},
+{"c": "Arts", "q": "What color is Kermit the Frog?", "a": "Green", "w": ["Blue", "Yellow", "Brown"], "f": "Jim Henson made the first Kermit from his mother's old coat."},
+{"c": "Arts", "q": "What was the first music video played on MTV?", "a": "\"Video Killed the Radio Star\"", "w": ["\"Thriller\"", "\"Billie Jean\"", "\"Take On Me\""], "f": "MTV launched on August 1, 1981."},
+{"c": "Arts", "q": "Which band's members were nicknamed \"the Fab Four\"?", "a": "The Beatles", "w": ["The Rolling Stones", "The Monkees", "The Beach Boys"], "f": "They came from Liverpool."},
+{"c": "Arts", "q": "What instrument did jazz legend Louis Armstrong famously play?", "a": "Trumpet", "w": ["Saxophone", "Trombone", "Clarinet"], "f": "His nickname was \"Satchmo\"."},
+{"c": "Arts", "q": "How many lines does a haiku traditionally have?", "a": "Three", "w": ["Five", "Two", "Four"], "f": "The syllables usually go 5, 7, 5."},
+{"c": "Arts", "q": "How many lines are in a sonnet?", "a": "14", "w": ["12", "10", "16"], "f": "Shakespeare wrote 154 of them."},
+{"c": "Mythology", "q": "In Greek mythology, who flew too close to the sun?", "a": "Icarus", "w": ["Daedalus", "Perseus", "Hermes"], "f": "His wax wings melted."},
+{"c": "Mythology", "q": "Who is the Roman god equivalent to the Greek god Zeus?", "a": "Jupiter", "w": ["Mars", "Neptune", "Apollo"], "f": "The planet Jupiter is named after him."},
+{"c": "Mythology", "q": "In Norse mythology, what is the name of Thor's hammer?", "a": "Mjölnir", "w": ["Gungnir", "Excalibur", "Gram"], "f": "Gungnir is Odin's spear."},
+{"c": "Mythology", "q": "Which Greek hero's only weak spot was his heel?", "a": "Achilles", "w": ["Hercules", "Odysseus", "Jason"], "f": "His mother dipped him in a magic river while holding his heel."},
+{"c": "Mythology", "q": "Medusa could turn people to stone by…", "a": "Looking at them", "w": ["Touching them", "Speaking to them", "Breathing on them"], "f": "Perseus defeated her using a polished shield as a mirror."},
+{"c": "Mythology", "q": "In Greek mythology, who opened a box (really a jar) that released evils into the world?", "a": "Pandora", "w": ["Persephone", "Athena", "Helen"], "f": "Only hope was left inside."},
+{"c": "Mythology", "q": "Which mythical creature is half eagle, half lion?", "a": "Griffin", "w": ["Sphinx", "Chimera", "Pegasus"], "f": "Griffins were said to guard treasure."},
+{"c": "Mythology", "q": "What is a group of nine Greek goddesses of the arts called?", "a": "The Muses", "w": ["The Fates", "The Graces", "The Furies"], "f": "The word \"museum\" comes from them."},
+{"c": "Mythology", "q": "Which mythological figure was punished by pushing a boulder uphill forever?", "a": "Sisyphus", "w": ["Tantalus", "Prometheus", "Atlas"], "f": "Every time he nears the top, it rolls back down."},
+{"c": "Mythology", "q": "Prometheus was punished for giving humans…", "a": "Fire", "w": ["Writing", "Wine", "Music"], "f": "An eagle ate his liver every day, and it grew back every night."},
+{"c": "Mythology", "q": "In Norse myth, the world tree that connects nine worlds is called…", "a": "Yggdrasil", "w": ["Asgard", "Valhalla", "Bifröst"], "f": "Bifröst is the rainbow bridge."},
+{"c": "Mythology", "q": "Which day of the week is named after the Norse god Thor?", "a": "Thursday", "w": ["Tuesday", "Wednesday", "Friday"], "f": "Wednesday is \"Woden's day\", after Odin."},
+{"c": "Mythology", "q": "Which planet is named after the Roman god of the sea?", "a": "Neptune", "w": ["Uranus", "Saturn", "Mercury"], "f": "His Greek counterpart is Poseidon."},
+{"c": "Mythology", "q": "Which Greek goddess was born from the head of Zeus?", "a": "Athena", "w": ["Aphrodite", "Hera", "Artemis"], "f": "She sprang out fully grown and wearing armor."},
+{"c": "Mythology", "q": "Who was the Greek messenger god with winged sandals?", "a": "Hermes", "w": ["Apollo", "Ares", "Hephaestus"], "f": "The Romans called him Mercury."},
+{"c": "Mythology", "q": "What does the mythical phoenix do when it dies?", "a": "Bursts into flames and is reborn", "w": ["Turns to stone", "Becomes a star", "Sinks into the sea"], "f": "It's a symbol of renewal."},
+{"c": "America", "q": "Which U.S. state was the first to allow women to vote, while still a territory?", "a": "Wyoming", "w": ["Colorado", "Utah", "New York"], "f": "Wyoming gave women the vote in 1869 and is nicknamed the Equality State."},
+{"c": "America", "q": "What is the official state sport of Maryland?", "a": "Jousting", "w": ["Lacrosse", "Crabbing", "Sailing"], "f": "Lacrosse is Maryland's official team sport."},
+{"c": "America", "q": "Which state's official state snack is popcorn?", "a": "Illinois", "w": ["Iowa", "Nebraska", "Kansas"], "f": "Popcorn has been Illinois's official snack since 2003."},
+{"c": "America", "q": "What is the official state drink of Massachusetts?", "a": "Cranberry juice", "w": ["Apple cider", "Milk", "Coffee"], "f": "Massachusetts is one of the biggest cranberry growers in the country."},
+{"c": "America", "q": "What is the official state dessert of Massachusetts?", "a": "Boston cream pie", "w": ["Apple pie", "Whoopie pie", "Indian pudding"], "f": "Boston cream pie is actually a cake."},
+{"c": "America", "q": "Which state's official dessert is the whoopie pie?", "a": "Maine", "w": ["Pennsylvania", "Vermont", "New Hampshire"], "f": "Maine calls it the \"official state treat\"."},
+{"c": "America", "q": "What is the state bird of seven different states?", "a": "Northern cardinal", "w": ["American robin", "Western meadowlark", "Mockingbird"], "f": "Western meadowlark is close behind, with six states."},
+{"c": "America", "q": "Which U.S. state has the most covered bridges?", "a": "Pennsylvania", "w": ["Vermont", "Ohio", "Indiana"], "f": "Pennsylvania has about 200 still standing."},
+{"c": "America", "q": "Which U.S. city is known as \"the Windy City\"?", "a": "Chicago", "w": ["Boston", "Denver", "Wellington"], "f": "The nickname may come from long-winded politicians, not just the weather."},
+{"c": "America", "q": "Which city is called \"the Big Easy\"?", "a": "New Orleans", "w": ["Las Vegas", "Miami", "Nashville"], "f": "It's known for its relaxed pace of life."},
+{"c": "America", "q": "What is the oldest public park in the United States?", "a": "Boston Common", "w": ["Central Park", "Golden Gate Park", "Fairmount Park"], "f": "It was established in 1634 and once used for grazing cows."},
+{"c": "America", "q": "What is America's oldest public school, founded in 1635?", "a": "Boston Latin School", "w": ["Phillips Exeter Academy", "Harvard College", "The Hopkins School"], "f": "Ben Franklin went there but dropped out."},
+{"c": "America", "q": "What is the oldest college in the United States?", "a": "Harvard", "w": ["Yale", "William & Mary", "Princeton"], "f": "It was founded in 1636."},
+{"c": "America", "q": "Which U.S. president was born in Quincy, Massachusetts?", "a": "John Adams", "w": ["John F. Kennedy", "Calvin Coolidge", "Franklin Pierce"], "f": "His son, John Quincy Adams, was born there too."},
+{"c": "America", "q": "Which U.S. president was born on the Fourth of July?", "a": "Calvin Coolidge", "w": ["Thomas Jefferson", "John Adams", "James Monroe"], "f": "Adams, Jefferson and Monroe all died on the Fourth of July."},
+{"c": "America", "q": "Which two presidents died on the same day, July 4, 1826?", "a": "John Adams and Thomas Jefferson", "w": ["George Washington and John Adams", "Thomas Jefferson and James Madison", "James Monroe and John Adams"], "f": "It was exactly 50 years after the Declaration of Independence."},
+{"c": "America", "q": "Which U.S. president had a pet alligator, according to a famous story?", "a": "John Quincy Adams", "w": ["Theodore Roosevelt", "Andrew Jackson", "Herbert Hoover"], "f": "The story says he kept it in a White House bathroom."},
+{"c": "America", "q": "Which president was the first to have a telephone in the White House?", "a": "Rutherford B. Hayes", "w": ["Abraham Lincoln", "Ulysses S. Grant", "Grover Cleveland"], "f": "His phone number was \"1\"."},
+{"c": "America", "q": "Which president is on the U.S. nickel?", "a": "Thomas Jefferson", "w": ["George Washington", "Abraham Lincoln", "Franklin D. Roosevelt"], "f": "Monticello, his home, is on the back."},
+{"c": "America", "q": "What is the national bird of the United States?", "a": "Bald eagle", "w": ["Wild turkey", "American robin", "Golden eagle"], "f": "It became official by law in December 2024, though it had been the symbol since 1782."},
+{"c": "America", "q": "How many stripes are on the U.S. flag?", "a": "13", "w": ["50", "10", "7"], "f": "They stand for the original 13 colonies."},
+{"c": "America", "q": "Who sewed the first American flag, according to popular legend?", "a": "Betsy Ross", "w": ["Martha Washington", "Abigail Adams", "Dolley Madison"], "f": "Historians aren't sure the story is true."},
+{"c": "America", "q": "What is the tallest mountain in North America?", "a": "Denali", "w": ["Mount Whitney", "Mount Rainier", "Pikes Peak"], "f": "It's about 20,310 feet tall."},
+{"c": "America", "q": "Which U.S. state has the highest point east of the Mississippi?", "a": "North Carolina", "w": ["New Hampshire", "Tennessee", "New York"], "f": "Mount Mitchell is about 6,684 feet tall."},
+{"c": "America", "q": "What is the windiest place ever officially recorded in the U.S.?", "a": "Mount Washington, New Hampshire", "w": ["Chicago, Illinois", "Cape Cod, Massachusetts", "Denali, Alaska"], "f": "A gust of 231 mph was recorded there in 1934."},
+{"c": "America", "q": "In which state is the Liberty Bell?", "a": "Pennsylvania", "w": ["Massachusetts", "Virginia", "New York"], "f": "It cracked soon after it arrived in Philadelphia in 1752."},
+{"c": "America", "q": "Which state's license plates say \"Live Free or Die\"?", "a": "New Hampshire", "w": ["Vermont", "Maine", "Texas"], "f": "It's the state motto, from a toast by Revolutionary War general John Stark."},
+{"c": "America", "q": "Which state is called \"the Constitution State\"?", "a": "Connecticut", "w": ["Pennsylvania", "Delaware", "Virginia"], "f": "Its early \"Fundamental Orders\" are said to be one of the first written constitutions."},
+{"c": "America", "q": "Which U.S. state has the most lighthouses?", "a": "Michigan", "w": ["Maine", "Florida", "Massachusetts"], "f": "Michigan has more than 120 lighthouses along the Great Lakes."},
+{"c": "America", "q": "What is the official state rock of Massachusetts?", "a": "Roxbury puddingstone", "w": ["Granite", "Plymouth Rock", "Quartz"], "f": "Plymouth Rock is the official \"historical rock\"."},
+{"c": "America", "q": "Which nut is the official state nut of several Southern states, including Alabama and Texas?", "a": "Pecan", "w": ["Peanut", "Walnut", "Almond"], "f": "The pecan is native to North America."},
+{"c": "America", "q": "What is the official tree of Vermont?", "a": "Sugar maple", "w": ["White pine", "Paper birch", "Red oak"], "f": "Vermont makes more maple syrup than any other state."},
+{"c": "America", "q": "What was the original name of the Boston Red Sox?", "a": "Boston Americans", "w": ["Boston Patriots", "Boston Braves", "Boston Beaneaters"], "f": "They became the Red Sox in 1908."},
+{"c": "America", "q": "Fenway Park's famous left-field wall is called…", "a": "The Green Monster", "w": ["The Big Wall", "The Great Fence", "The Fenway Fence"], "f": "It's about 37 feet tall."},
+{"c": "America", "q": "Which Massachusetts town is said to have hosted the first Thanksgiving in 1621?", "a": "Plymouth", "w": ["Salem", "Boston", "Provincetown"], "f": "The Wampanoag and the Pilgrims feasted for three days."},
+{"c": "America", "q": "Which group of Native Americans joined the Pilgrims for the 1621 harvest feast?", "a": "Wampanoag", "w": ["Narragansett", "Mohegan", "Pequot"], "f": "Their leader was Massasoit."},
+{"c": "America", "q": "What is the oldest commissioned warship still afloat?", "a": "USS Constitution", "w": ["HMS Victory", "USS Missouri", "USS Arizona"], "f": "\"Old Ironsides\" is docked in Boston's Charlestown Navy Yard."},
+{"c": "America", "q": "Which famous ride did Paul Revere take in April 1775?", "a": "A ride to warn that British troops were coming", "w": ["A ride to deliver a treaty", "A ride to free prisoners", "A ride to Washington"], "f": "He never actually shouted \"The British are coming!\""},
+{"c": "America", "q": "Where were the first shots of the American Revolution fired?", "a": "Lexington and Concord", "w": ["Bunker Hill", "Boston Common", "Saratoga"], "f": "It's called \"the shot heard round the world\"."},
+{"c": "America", "q": "The Battle of Bunker Hill was actually fought mostly on…", "a": "Breed's Hill", "w": ["Beacon Hill", "Copp's Hill", "Dorchester Heights"], "f": "The monument stands on Breed's Hill too."},
+{"c": "America", "q": "Which inventor, born in Boston, famously flew a kite in a thunderstorm?", "a": "Benjamin Franklin", "w": ["Samuel Morse", "Thomas Edison", "Paul Revere"], "f": "He was born on Milk Street in 1706."},
+{"c": "America", "q": "What was the first subway system in the United States?", "a": "Boston's Tremont Street Subway", "w": ["New York City Subway", "Chicago \"L\"", "Philadelphia's Market Street line"], "f": "It opened in 1897."},
+{"c": "America", "q": "What sweet disaster flooded part of Boston in 1919?", "a": "Molasses", "w": ["Maple syrup", "Chocolate", "Honey"], "f": "A wave of molasses up to 25 feet high rushed through the North End."}
 ];
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -4867,7 +5389,7 @@ const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 const joinUrl=code=>location.origin+location.pathname+'?g='+code;
 const isFile=location.protocol==='file:';
 
-const cfg=Object.assign({n:10,lim:20,names:['Player 1','Player 2']},store.get('trivia-cfg',{}));
+const cfg=Object.assign({n:10,lim:20,names:['Player 1','Player 2'],mode:'solo',nTeams:2,tn:['','','','']},store.get('trivia-cfg',{}));
 const saveCfg=()=>store.set('trivia-cfg',cfg);
 let mode='home';
 
@@ -4894,7 +5416,7 @@ function tiles(opts,{ans=null,mine=null,click=false,who=null,pad=false}={}){
 function board(list){
   const s=[...list].sort((a,b)=>num(b.score)-num(a.score));
   const top=Math.max(1,...s.map(p=>num(p.score)));
-  return `<ol class="board">${s.map((p,i)=>`<li${p.me?' style="outline:3px solid var(--acc)"':''}><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}${p.me?' (you)':''}</span><span class="bar"><i style="width:${Math.max(2,num(p.score)/top*100).toFixed(1)}%"></i></span><span class="sc">${num(p.score).toLocaleString()}${p.gain!=null?`<small class="${p.gain?'':'zero'}">+${num(p.gain)}</small>`:''}</span></li>`).join('')}</ol>`;
+  return `<ol class="board">${s.map((p,i)=>`<li${p.me?' style="outline:3px solid var(--acc)"':''}><span class="rk">${i+1}</span><span class="nm">${p.col!=null?`<i class="dot" style="background:var(--c${p.col})"></i>`:''}${esc(p.name)}${p.me?' (you)':''}${p.sub?`<small>${esc(p.sub)}</small>`:''}</span><span class="bar"><i style="width:${Math.max(2,num(p.score)/top*100).toFixed(1)}%"></i></span><span class="sc">${num(p.score).toLocaleString()}${p.gain!=null?`<small class="${p.gain?'':'zero'}">+${num(p.gain)}</small>`:''}</span></li>`).join('')}</ol>`;
 }
 const clock=()=>`<div class="clockrow"><div class="clock" id="cd">–</div><div class="tbar"><i id="tb"></i></div></div>`;
 function setClock(rem,lim){
@@ -4938,10 +5460,10 @@ function pubTo(c,t,d,ret){if(!c)return;try{if(!c.isConnected())return;const m=ne
 function cut(c){if(!c)return;try{c.disconnect()}catch{}}
 
 let H=null,hc=null;
-const remH=()=>H&&H.phase==='q'?Math.max(0,H.lim*1000-(performance.now()-H.t0)):0;
+const remH=()=>H&&H.phase==='q'?(H.paused?H.pRem:Math.max(0,H.lim*1000-(performance.now()-H.t0))):0;
 function hostInit(){
-  H={phase:'lobby',deck:[],qi:0,lim:cfg.lim,players:new Map(),answers:new Map(),round:new Map(),t0:0,code:'',net:'connecting',netErr:''};
-  hostNet(0);
+  H={tm:false,nt:2,tnames:[],tscore:[0,0,0,0],tgain:null,phase:'lobby',deck:[],qi:0,lim:cfg.lim,players:new Map(),answers:new Map(),round:new Map(),t0:0,code:'',net:'connecting',netErr:''};
+  syncTeams();hostNet(0);
 }
 function hostClear(){if(hc&&H&&H.code)pubTo(hc,TOP+H.code+'/s',null,true)}
 function hostNet(bi){
@@ -4958,35 +5480,62 @@ function hostNet(bi){
   hc=c;
   if(!c)hostNet(bi+1);
 }
+const TDEF=['Coral','Sky','Sunshine','Lime'];
+const teamOn=()=>cfg.mode==='teams';
+const nT=()=>Math.min(4,Math.max(2,+cfg.nTeams||2));
+const tname=i=>String((cfg.tn||[])[i]||'').trim().slice(0,24)||'Team '+TDEF[i];
+function smallestTeam(){const c=Array(H.nt||2).fill(0);H.players.forEach(p=>{if(p.team>=0&&p.team<c.length)c[p.team]++});return c.indexOf(Math.min(...c))}
+function syncTeams(){H.tm=teamOn();H.nt=nT();H.tnames=[0,1,2,3].map(tname);H.players.forEach(p=>{if(!(p.team>=0&&p.team<H.nt))p.team=-1});H.players.forEach(p=>{if(p.team<0)p.team=smallestTeam()})}
+function shuffleTeams(){const ps=shuffle([...H.players.values()]);ps.forEach((p,i)=>p.team=i%H.nt)}
+function teamList(){
+  const out=[];for(let i=0;i<(H.nt||0);i++){const ms=[...H.players.values()].filter(p=>p.team===i);
+    if(ms.length)out.push({i,name:H.tnames[i],score:H.tscore?H.tscore[i]:0,gain:H.tgain?H.tgain[i]:null,members:ms.map(p=>p.name)})}
+  return out;
+}
+const teamBoard=(gain,meTeam)=>board(teamList().map(t=>({name:t.name,score:t.score,gain:gain?t.gain||0:null,col:t.i,sub:t.members.join(', '),me:meTeam===t.i})));
 function ensure(pid,name){
   pid=String(pid||'').slice(0,40);if(!pid)return null;
   name=String(name||'').trim().slice(0,20)||'Player';
-  const p=H.players.get(pid);if(p)p.name=name;else H.players.set(pid,{name,score:0,pad:pid.startsWith('pad:')});
+  const p=H.players.get(pid);if(p)p.name=name;else H.players.set(pid,{name,score:0,pad:pid.startsWith('pad:'),team:H.nt?smallestTeam():0});
   return pid;
 }
 function pub(){
   const q=H.deck[H.qi],rev=H.phase==='reveal';
-  return{t:'state',ts:Date.now(),phase:H.phase,qi:H.qi,total:H.deck.length,lim:H.lim,rem:Math.round(remH()),
+  return{t:'state',ts:Date.now(),paused:!!H.paused,ended:H.ended==null?-1:H.ended,phase:H.phase,qi:H.qi,total:H.deck.length,lim:H.lim,rem:Math.round(remH()),
     q:q&&(H.phase==='q'||rev)?{q:q.q,c:q.c,opts:q.opts}:null,ans:rev?q.ans:null,f:rev?q.f:'',
     answered:[...H.answers.keys()],round:rev?[...H.round].map(([pid,r])=>[pid,r.choice,r.pts]):[],
-    players:[...H.players].map(([pid,p])=>({pid,name:p.name,score:p.score}))};
+    players:[...H.players].map(([pid,p])=>({pid,name:p.name,score:p.score,team:p.team})),tm:!!H.tm,teams:H.tm?teamList():[]};
 }
 function bcast(){if(!H||!H.code)return;pubTo(hc,TOP+H.code+'/s',pub(),true)}
 function onJoin(d){if(mode!=='host'||!H)return;const pid=String(d.pid||'');if(pid.startsWith('pad:'))return;const had=H.players.size;ensure(pid,d.name);if(H.phase==='lobby'||H.players.size!==had)render();bcast()}
 function onAnswer(d){
-  if(mode!=='host'||!H||H.phase!=='q'||d.qi!==H.qi)return;
+  if(mode!=='host'||!H||H.phase!=='q'||H.paused||d.qi!==H.qi)return;
   const ch=Math.trunc(num(d.choice));if(ch<0||ch>3)return;
   const pid=String(d.pid||'').slice(0,40);if(!pid||H.answers.has(pid))return;
   if(pid.startsWith('pad:')){if(!H.players.has(pid))return}else ensure(pid,d.name);
   H.answers.set(pid,{choice:ch,rem:remH()});render();bcast();
 }
-function hostStart(){H.deck=buildDeck();H.lim=cfg.lim;H.qi=0;H.players.forEach(p=>p.score=0);hostQ()}
-function hostQ(){H.phase='q';H.answers=new Map();H.round=new Map();H.t0=performance.now();render();bcast()}
+function hostStart(){syncTeams();H.tscore=[0,0,0,0];H.tgain=null;H.deck=buildDeck();H.lim=cfg.lim;H.qi=0;H.players.forEach(p=>p.score=0);hostQ()}
+function hostQ(){H.phase='q';H.paused=false;H.confirmEnd=false;H.answers=new Map();H.round=new Map();H.t0=performance.now();render();bcast()}
 function hostReveal(){
   if(H.phase!=='q')return;
   const q=H.deck[H.qi];H.phase='reveal';
   H.players.forEach((p,pid)=>{const a=H.answers.get(pid);const pts=a&&a.choice===q.ans?score(a.rem,H.lim):0;H.round.set(pid,{choice:a?a.choice:-1,pts});p.score+=pts});
+  if(H.tm){H.tgain=[0,0,0,0];for(let i=0;i<H.nt;i++){const ms=[...H.players].filter(([,p])=>p.team===i);if(ms.length){H.tgain[i]=Math.round(ms.reduce((t,[pid])=>t+H.round.get(pid).pts,0)/ms.length);H.tscore[i]+=H.tgain[i]}}}
   render();bcast();
+}
+function hostPause(){
+  if(!H||H.paused||(H.phase!=='q'&&H.phase!=='reveal'))return;
+  H.pRem=remH();H.paused=true;H.confirmEnd=false;render();bcast();
+}
+function hostResume(){
+  if(!H||!H.paused)return;
+  if(H.phase==='q')H.t0=performance.now()-(H.lim*1000-H.pRem);
+  H.paused=false;render();bcast();
+}
+function hostEnd(){
+  if(!H||(H.phase!=='q'&&H.phase!=='reveal'))return;
+  H.ended=H.phase==='reveal'?H.qi+1:H.qi;H.paused=false;H.confirmEnd=false;H.phase='final';render();bcast();
 }
 function hostNext(){if(H.qi+1>=H.deck.length){H.phase='final';render();bcast()}else{H.qi++;hostQ()}}
 const hasPads=()=>[...H.players.values()].some(p=>p.pad);
@@ -4997,27 +5546,43 @@ function joinPanel(){
   return `<div class="qr">${isFile?'':qrSvg(u)}<div><p class="kick">Scan to join, or enter code</p><p class="code">${esc(H.code)}</p>${isFile?'<p class="note">This page is opened as a file, so phones can\'t reach it. Host it on GitHub Pages first.</p>':`<p class="url">${esc(u)}</p>`}</div></div>`;
 }
 function vHost(){
-  const list=[...H.players].map(([pid,p])=>({pid,name:p.name,score:p.score,pad:p.pad}));
+  const list=[...H.players].map(([pid,p])=>({pid,name:p.name,score:p.score,pad:p.pad,team:p.team}));
   if(H.phase==='lobby')return `<div class="top">${menuBtn}<span class="meta">Host screen</span></div>
 <div class="split"><div class="card"><h2>Join the game</h2>${joinPanel()}
 <h2 style="margin-top:8px">Players (${list.length})</h2>
-<div class="chips">${list.filter(p=>!p.pad).map(p=>`<span class="chip in">${esc(p.name)}</span>`).join('')||(list.length?'':'<span class="chip">Nobody yet</span>')}</div>
-${list.some(p=>p.pad)?`<div class="names">${list.filter(p=>p.pad).map(p=>`<div><input data-rn="${esc(p.pid)}" maxlength="20" value="${esc(p.name)}" aria-label="Controller player name"><button class="ghost" data-act="dropPad" data-pid="${esc(p.pid)}" aria-label="Remove">✕</button></div>`).join('')}</div>`:''}
+${H.tm?(list.length?`<div class="names">${list.map(p=>`<div class="prow">${p.pad?`<input data-rn="${esc(p.pid)}" maxlength="20" value="${esc(p.name)}" aria-label="Controller player name">`:`<span class="pn">${esc(p.name)}</span>`}<select data-pt="${esc(p.pid)}" aria-label="Team for ${esc(p.name)}" style="border-color:var(--c${p.team})">${[...Array(H.nt).keys()].map(i=>`<option value="${i}"${p.team===i?' selected':''}>${esc(H.tnames[i])}</option>`).join('')}</select>${p.pad?`<button class="ghost" data-act="dropPad" data-pid="${esc(p.pid)}" aria-label="Remove">✕</button>`:'<span></span>'}</div>`).join('')}</div>`:'<div class="chips"><span class="chip">Nobody yet</span></div>'):
+`<div class="chips">${list.filter(p=>!p.pad).map(p=>`<span class="chip in">${esc(p.name)}</span>`).join('')||(list.length?'':'<span class="chip">Nobody yet</span>')}</div>
+${list.some(p=>p.pad)?`<div class="names">${list.filter(p=>p.pad).map(p=>`<div><input data-rn="${esc(p.pid)}" maxlength="20" value="${esc(p.name)}" aria-label="Controller player name"><button class="ghost" data-act="dropPad" data-pid="${esc(p.pid)}" aria-label="Remove">✕</button></div>`).join('')}</div>`:''}`}
 <p class="note">Got game controllers? Press any button on one to add a player, then type their name.</p></div>
 <div class="card"><h2>Set up the game</h2>${settings()}
+<div class="set"><label>Play as<select id="sM"><option value="solo"${H.tm?'':' selected'}>Individuals</option><option value="teams"${H.tm?' selected':''}>Teams</option></select></label>
+${H.tm?`<label>Number of teams<select id="sNT">${[2,3,4].map(n=>`<option${H.nt===n?' selected':''}>${n}</option>`).join('')}</select></label>`:''}</div>
+${H.tm?`<div class="tgrid">${[...Array(H.nt).keys()].map(i=>`<label><i class="dot" style="background:var(--c${i})"></i><input data-tn="${i}" maxlength="24" value="${esc(H.tnames[i])}" aria-label="Team ${i+1} name"></label>`).join('')}</div>
+<div class="row"><button class="ghost" data-act="shuffleTeams"${list.length<2?' disabled':''}>Shuffle teams</button></div>
+<p class="note">Everyone still answers on their own. A team's points each round are the average of its members' points, so uneven teams stay fair.</p>`:''}
 <div class="row"><button data-act="hostStart"${list.length?'':' disabled'}>Start the game</button>${list.length?'':'<span class="note">Waiting for at least one player.</span>'}</div></div></div>`;
+  const ctl=(extra='')=>`<div class="row" style="margin-top:18px">${extra}${H.paused?'<button data-act="hostResume">Resume</button>':'<button class="ghost" data-act="hostPause">Pause</button>'}${H.confirmEnd?'<button data-act="hostEnd" style="background:var(--c0)">Yes, end the game</button><button class="ghost" data-act="endNo">Keep playing</button>':'<button class="ghost" data-act="endAsk">End game</button>'}</div>`;
+  if(H.paused&&H.phase!=='final')return `<div class="top"><span class="meta">Question ${H.qi+1} of ${H.deck.length}${H.code&&H.net==='on'?` · Code ${esc(H.code)}`:''}</span></div>
+<div class="center"><p class="big" style="color:var(--acc)">Paused</p><p class="lede">${H.phase==='q'?`The question is hidden and the clock is stopped with ${Math.ceil(H.pRem/1000)} seconds left.`:'Take a break. Pick up where you left off whenever you\'re ready.'}</p></div>
+<h2 style="font-size:24px;margin-bottom:10px">Scores</h2>${H.tm?teamBoard(false):board(list)}${ctl()}`;
   const q=H.deck[H.qi];
   const head=`<div class="top"><span class="meta">Question ${H.qi+1} of ${H.deck.length} · ${esc(q.c)}${H.code&&H.net==='on'?` · Code ${esc(H.code)}`:''}</span>${H.phase==='q'?clock():''}</div><h2 class="q">${esc(q.q)}</h2>`;
-  if(H.phase==='q')return head+tiles(q.opts,{pad:hasPads()})+`<div class="chips" style="margin-top:18px">${list.map(p=>`<span class="chip${H.answers.has(p.pid)?' in':''}">${esc(p.name)}</span>`).join('')}</div>
-<div class="row" style="margin-top:18px"><button class="ghost" data-act="hostReveal">Reveal now</button></div>`;
+  if(H.phase==='q')return head+tiles(q.opts,{pad:hasPads()})+(H.tm?`<div class="chips" style="margin-top:18px">${teamList().sort((a,b)=>b.score-a.score).map(t=>`<span class="chip" style="background:var(--c${t.i});color:var(--dk)">${esc(t.name)} · ${t.score.toLocaleString()}</span>`).join('')}</div>
+<div class="chips">${list.map(p=>`<span class="chip${H.answers.has(p.pid)?' in':''}">${esc(p.name)}</span>`).join('')}</div>
+<p class="note" style="margin-top:6px">Top row: team scores. Green names have answered.</p>`:
+`<div class="chips" style="margin-top:18px">${[...list].sort((a,b)=>b.score-a.score).map(p=>`<span class="chip${H.answers.has(p.pid)?' in':''}">${esc(p.name)} · ${p.score.toLocaleString()}</span>`).join('')}</div>
+<p class="note" style="margin-top:6px">Green means they've answered. Numbers are current scores.</p>`)+ctl('<button class="ghost" data-act="hostReveal">Reveal now</button>');
   if(H.phase==='reveal'){
     const who=[[],[],[],[]];H.round.forEach((r,pid)=>{if(r.choice>=0)who[r.choice].push(H.players.get(pid).name)});
     return head+tiles(q.opts,{ans:q.ans,who:who.map(w=>w.join(', '))})+(q.f?`<p class="fact"><b>Did you know?</b> ${esc(q.f)}</p>`:'')+
-      board(list.map(p=>({...p,gain:(H.round.get(p.pid)||{}).pts||0})))+
-      `<div class="row" style="margin-top:18px"><button data-act="hostNext">${H.qi+1>=H.deck.length?'Final scores':'Next question'}</button></div>`;
+      (H.tm?teamBoard(true):board(list.map(p=>({...p,gain:(H.round.get(p.pid)||{}).pts||0}))))+
+      ctl(`<button data-act="hostNext">${H.qi+1>=H.deck.length?'Final scores':'Next question'}</button>`);
   }
   const w=[...list].sort((a,b)=>b.score-a.score)[0];
-  return `<div class="center"><p class="kick">Final scores</p><p class="big" style="color:var(--acc)">${esc(w?w.name:'Nobody')} wins!</p></div>${board(list)}
+  if(H.tm){const ts=teamList().sort((a,b)=>b.score-a.score),tw=ts[0];
+    return `<div class="center"><p class="kick">${H.ended!=null&&H.ended<H.deck.length?`Game ended early after ${H.ended} of ${H.deck.length} questions`:'Final scores'}</p><p class="big" style="color:var(--c${tw?tw.i:2})">${esc(tw?tw.name:'Nobody')} wins!</p></div>${teamBoard(false)}${w?`<p class="mvp">Top individual scorer: <b>${esc(w.name)}</b> with ${w.score.toLocaleString()} points.</p>`:''}
+<div class="row" style="margin-top:18px"><button data-act="hostAgain">Play again</button>${menuBtn}</div>`}
+  return `<div class="center"><p class="kick">${H.ended!=null&&H.ended!==false&&H.ended<H.deck.length?`Game ended early after ${H.ended} of ${H.deck.length} questions`:'Final scores'}</p><p class="big" style="color:var(--acc)">${esc(w?w.name:'Nobody')} wins!</p></div>${board(list)}
 <div class="row" style="margin-top:18px"><button data-act="hostAgain">Play again</button>${menuBtn}</div>`;
 }
 /* controllers */
@@ -5031,6 +5596,7 @@ function pollPads(){
     const now=g.buttons.map(b=>b.pressed),prev=padPrev.get(g.index)||[];padPrev.set(g.index,now);
     const down=i=>now[i]&&!prev[i];const pid='pad:'+g.index;
     if(H.phase==='lobby'&&now.some((p,i)=>p&&!prev[i])&&!H.players.has(pid)){ensure(pid,'Controller '+(g.index+1));render();bcast()}
+    if(down(9)&&(H.phase==='q'||H.phase==='reveal')){H.paused?hostResume():hostPause();continue}
     if(H.phase==='q'&&H.players.has(pid))for(const [b,ch] of PADMAP)if(down(b)){onAnswer({pid,qi:H.qi,choice:ch});break}
   }
 }
@@ -5039,7 +5605,7 @@ requestAnimationFrame(pollPads);
 /* ---------- player ---------- */
 const P={pid:store.get('trivia-pid',null)||rid(),name:store.get('trivia-name',''),code:'',on:false,st:null,pick:null,end:0,seen:0,net:'idle',conn:null,busy:false,peer:null};
 store.set('trivia-pid',P.pid);
-const sig=d=>d?[d.phase,d.qi,d.phase==='lobby'?(d.players||[]).length:'',(d.players||[]).some(p=>p&&p.pid===P.pid)].join('|'):'none';
+const sig=d=>d?[d.tm?1:0,((d.players||[]).find(p=>p&&p.pid===P.pid)||{}).team,d.phase==='lobby'?JSON.stringify(d.teams||[]):'',d.paused?1:0,d.phase,d.qi,d.phase==='lobby'?(d.players||[]).length:'',(d.players||[]).some(p=>p&&p.pid===P.pid)].join('|'):'none';
 let pc=null;
 function playerNet(){
   const old=pc;pc=null;cut(old);
@@ -5063,9 +5629,10 @@ function onState(d){
   const old=sig(P.st);
   d.qi=Math.trunc(num(d.qi));d.lim=num(d.lim)||20;d.players=Array.isArray(d.players)?d.players.filter(p=>p&&typeof p==='object'):[];
   d.answered=Array.isArray(d.answered)?d.answered:[];
+  d.teams=Array.isArray(d.teams)?d.teams.filter(t=>t&&typeof t==='object'):[];
   if(d.q&&!(Array.isArray(d.q.opts)&&d.q.opts.length===4))d.q=null;
   P.st=d;P.seen=Date.now();
-  if(d.phase==='q')P.end=performance.now()+num(d.rem);
+  if(d.phase==='q'&&!d.paused)P.end=performance.now()+num(d.rem);
   if(old!==sig(d))render();
 }
 function pAnswer(c){
@@ -5086,20 +5653,28 @@ function vPlayer(){
   }
   const me=st.players.find(p=>p.pid===P.pid);
   const list=st.players.map(p=>({name:String(p.name||'Player').slice(0,20),score:num(p.score),me:p.pid===P.pid}));
-  if(st.phase==='lobby')return top+`<div class="center"><p class="big">${me?'You\'re in!':'Joining…'}</p><p class="lede">Waiting for the host to start. ${st.players.length} player${st.players.length===1?'':'s'} so far.</p></div>
+  const myT=st.tm&&me?st.teams.find(t=>num(t.i)===num(me.team)):null;
+  const tb=gain=>board(st.teams.map(t=>({name:String(t.name||'Team').slice(0,24),score:num(t.score),gain:gain?num(t.gain):null,col:num(t.i)%4,sub:(Array.isArray(t.members)?t.members:[]).map(String).join(', '),me:myT&&num(myT.i)===num(t.i)})));
+  if(st.phase==='lobby')return top+`<div class="center"><p class="big">${me?'You\'re in!':'Joining…'}</p>${st.tm&&me&&myT?`<p class="big" style="font-size:28px;color:var(--c${num(myT.i)%4})">You're on ${esc(myT.name)}</p>`:''}<p class="lede">Waiting for the host to start. ${st.players.length} player${st.players.length===1?'':'s'} so far.</p></div>
 <div class="chips" style="justify-content:center">${list.map(p=>`<span class="chip in">${esc(p.name)}</span>`).join('')}</div>`;
+  const scores=(gain)=>`<h2 style="font-size:22px;margin:24px 0 10px">Scores</h2>`+(st.tm?tb(gain):board(gain?list.map((p,i)=>({...p,gain:num(((Array.isArray(st.round)?st.round:[]).find(x=>Array.isArray(x)&&x[0]===st.players[i].pid)||[])[2])})):list));
+  if(st.paused&&st.phase!=='final')return top+`<div class="center"><p class="big" style="color:var(--acc)">Paused</p><p class="lede">The host paused the game. Hang tight.</p></div>`+scores(false);
   const q=st.q,mine=P.pick&&P.pick.qi===st.qi?P.pick.choice:null;
   const head=q?`<div class="top"><span class="meta">Question ${st.qi+1} of ${num(st.total)}</span>${st.phase==='q'?clock():''}</div><h2 class="q" style="font-size:clamp(20px,5vw,32px)">${esc(q.q)}</h2>`:'';
-  if(st.phase==='q'&&q)return top+head+tiles(q.opts,{click:mine==null,mine})+(mine!=null?`<p class="lede" style="margin-top:16px;text-align:center">Locked in. Watch the big screen!</p>`:'');
+  if(st.phase==='q'&&q)return top+head+tiles(q.opts,{click:mine==null,mine})+(mine!=null?`<p class="lede" style="margin-top:16px;text-align:center">Locked in. Watch the big screen!</p>`:'')+scores(false);
   if(st.phase==='reveal'&&q){
     const r=(Array.isArray(st.round)?st.round:[]).find(x=>Array.isArray(x)&&x[0]===P.pid);const pts=r?num(r[2]):0;
-    return top+`<div class="center" style="padding:16px 0"><p class="res ${pts?'good':'bad'}">${pts?`+${pts}`:mine==null?'Too slow!':'Not this time'}</p><p class="lede">You have ${num(me&&me.score).toLocaleString()} points.</p></div>`+
-      tiles(q.opts,{ans:num(st.ans),mine})+(st.f?`<p class="fact"><b>Did you know?</b> ${esc(st.f)}</p>`:'');
+    return top+`<div class="center" style="padding:16px 0"><p class="res ${pts?'good':'bad'}">${pts?`+${pts}`:mine==null?'Too slow!':'Not this time'}</p><p class="lede">${myT?`${esc(myT.name)} gets +${num(myT.gain)} this round.`:`You have ${num(me&&me.score).toLocaleString()} points.`}</p></div>`+
+      tiles(q.opts,{ans:num(st.ans),mine})+(st.f?`<p class="fact"><b>Did you know?</b> ${esc(st.f)}</p>`:'')+scores(true);
   }
   if(st.phase==='final'){
-    const s=[...list].sort((a,b)=>b.score-a.score);const rank=s.findIndex(p=>p.me)+1;
     const ord=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)||n%10>3?0:n%10]);
-    return top+`<div class="center"><p class="kick">Final scores</p><p class="big">${rank===1?'You won!':rank?`You came ${ord(rank)}`:'Game over'}</p></div>`+board(list);
+    const kick=st.ended!=null&&num(st.ended)>=0&&num(st.ended)<num(st.total)?`The host ended the game after ${num(st.ended)} of ${num(st.total)} questions`:'Final scores';
+    if(st.tm){const ts=[...st.teams].sort((a,b)=>num(b.score)-num(a.score));const tr=myT?ts.findIndex(t=>num(t.i)===num(myT.i))+1:0;
+      return top+`<div class="center"><p class="kick">${kick}</p><p class="big">${tr===1?'Your team won!':tr?`Your team came ${ord(tr)}`:'Game over'}</p></div>`+tb(false)}
+    const s=[...list].sort((a,b)=>b.score-a.score);const rank=s.findIndex(p=>p.me)+1;
+    const ord2=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)||n%10>3?0:n%10]);
+    return top+`<div class="center"><p class="kick">${st.ended!=null&&num(st.ended)>=0&&num(st.ended)<num(st.total)?`The host ended the game after ${num(st.ended)} of ${num(st.total)} questions`:'Final scores'}</p><p class="big">${rank===1?'You won!':rank?`You came ${ord(rank)}`:'Game over'}</p></div>`+board(list);
   }
   return top+`<div class="center"><p class="big">Get ready…</p></div>`;
 }
@@ -5125,23 +5700,23 @@ function vLocal(){
 <div class="row"><button class="ghost" data-act="addName"${cfg.names.length>=12?' disabled':''}>+ Add player</button></div></div>
 <div class="card"><h2>Game settings</h2>${settings()}<button data-act="localStart">Start the game</button></div></div>`;
   const q=L.deck[L.qi],head=`<div class="top"><span class="meta">Question ${L.qi+1} of ${L.deck.length} · ${esc(q.c)}</span>${L.phase==='q'?clock():''}</div>`;
-  if(L.phase==='hand')return head+`<div class="center"><p class="kick">Pass the device to</p><p class="big" style="color:var(--acc)">${esc(L.players[L.turn].name)}</p><p class="lede">No peeking, everyone else! The clock starts when you tap.</p><button data-act="ready">I'm ready</button></div>`;
+  if(L.phase==='hand')return head+`<div class="center"><p class="kick">Pass the device to</p><p class="big" style="color:var(--acc)">${esc(L.players[L.turn].name)}</p><p class="lede">No peeking, everyone else! The clock starts when you tap.</p><button data-act="ready">I'm ready</button><button class="ghost" data-act="localEnd">End game</button></div>`;
   if(L.phase==='q')return head+`<p class="meta">${esc(L.players[L.turn].name)}'s turn</p><h2 class="q">${esc(q.q)}</h2>`+tiles(q.opts,{click:true});
   if(L.phase==='reveal'){
     const who=[[],[],[],[]];L.players.forEach((p,i)=>{const a=L.picks[i];if(a&&a.choice>=0)who[a.choice].push(p.name)});
     return head+`<h2 class="q">${esc(q.q)}</h2>`+tiles(q.opts,{ans:q.ans,who:who.map(w=>w.join(', '))})+(q.f?`<p class="fact"><b>Did you know?</b> ${esc(q.f)}</p>`:'')+board(L.players)+
-      `<div class="row" style="margin-top:18px"><button data-act="localNext">${L.qi+1>=L.deck.length?'Final scores':'Next question'}</button></div>`;
+      `<div class="row" style="margin-top:18px"><button data-act="localNext">${L.qi+1>=L.deck.length?'Final scores':'Next question'}</button><button class="ghost" data-act="localEnd">End game</button></div>`;
   }
   const w=[...L.players].sort((a,b)=>b.score-a.score)[0];
-  return `<div class="center"><p class="kick">Final scores</p><p class="big" style="color:var(--acc)">${esc(w.name)} wins!</p></div>`+board(L.players.map(p=>({name:p.name,score:p.score})))+
+  return `<div class="center"><p class="kick">${L.ended!=null&&L.ended<L.deck.length?`Game ended early after ${L.ended} of ${L.deck.length} questions`:'Final scores'}</p><p class="big" style="color:var(--acc)">${esc(w.name)} wins!</p></div>`+board(L.players.map(p=>({name:p.name,score:p.score})))+
     `<div class="row" style="margin-top:18px"><button data-act="localAgain">Play again</button>${menuBtn}</div>`;
 }
 
 /* ---------- wiring ---------- */
 function render(){
   app.innerHTML=({home:vHome,host:vHost,player:vPlayer,local:vLocal})[mode]();
-  if(mode==='host'&&H&&H.phase==='q')setClock(remH(),H.lim);
-  if(mode==='player'&&P.st&&P.st.phase==='q')setClock(P.end-performance.now(),P.st.lim);
+  if(mode==='host'&&H&&H.phase==='q'&&!H.paused)setClock(remH(),H.lim);
+  if(mode==='player'&&P.st&&P.st.phase==='q'&&!P.st.paused)setClock(P.end-performance.now(),P.st.lim);
   if(mode==='local'&&L&&L.phase==='q')setClock(remL(),L.lim);
 }
 function goPlayer(code){
@@ -5168,8 +5743,15 @@ app.addEventListener('click',e=>{
   else if(a==='dropPad'){H.players.delete(b.dataset.pid);render();bcast()}
   else if(a==='hostStart')hostStart();
   else if(a==='hostReveal')hostReveal();
+  else if(a==='hostPause')hostPause();
+  else if(a==='hostResume')hostResume();
+  else if(a==='endAsk'){H.confirmEnd=true;render()}
+  else if(a==='endNo'){H.confirmEnd=false;render()}
+  else if(a==='hostEnd')hostEnd();
+  else if(a==='shuffleTeams'){shuffleTeams();render();bcast()}
+  else if(a==='localEnd'){L.ended=L.phase==='reveal'?L.qi+1:L.qi;L.phase='final';render()}
   else if(a==='hostNext')hostNext();
-  else if(a==='hostAgain'){H.phase='lobby';H.players.forEach(p=>p.score=0);render();bcast()}
+  else if(a==='hostAgain'){H.phase='lobby';H.ended=null;H.tscore=[0,0,0,0];H.tgain=null;H.players.forEach(p=>p.score=0);render();bcast()}
   else if(a==='addName'){cfg.names.push(`Player ${cfg.names.length+1}`);saveCfg();render()}
   else if(a==='delName'){cfg.names.splice(+b.dataset.i,1);saveCfg();render()}
   else if(a==='localStart')localStart();
@@ -5187,23 +5769,27 @@ app.addEventListener('submit',e=>{
 });
 app.addEventListener('change',e=>{
   const t=e.target;
-  if(t.id==='sN')cfg.n=+t.value;else if(t.id==='sL')cfg.lim=+t.value;else return;
+  if(t.id==='sN')cfg.n=+t.value;else if(t.id==='sL')cfg.lim=+t.value;
+  else if((t.id==='sM'||t.id==='sNT')&&H){if(t.id==='sM')cfg.mode=t.value;else cfg.nTeams=+t.value;saveCfg();syncTeams();render();bcast();return}
+  else if(t.dataset.pt!=null&&H){const p=H.players.get(t.dataset.pt);if(p){p.team=+t.value;render();bcast()}return}
+  else return;
   saveCfg();
 });
 app.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.ni!=null){cfg.names[+t.dataset.ni]=t.value;saveCfg()}
+  else if(t.dataset.tn!=null&&H){cfg.tn[+t.dataset.tn]=t.value;saveCfg();H.tnames=[0,1,2,3].map(tname);bcast()}
   else if(t.dataset.rn!=null&&H){const p=H.players.get(t.dataset.rn);if(p){p.name=t.value.slice(0,20)||'Player';bcast()}}
 });
 let k=0;
 setInterval(()=>{
   k++;
   if(mode==='host'&&H){
-    if(H.phase==='q'){const r=remH();setClock(r,H.lim);if(r<=0||(H.players.size&&H.answers.size>=H.players.size))hostReveal()}
+    if(H.phase==='q'&&!H.paused){const r=remH();setClock(r,H.lim);if(r<=0||(H.players.size&&H.answers.size>=H.players.size))hostReveal()}
     if(k%10===0)bcast();
   }else if(mode==='player'&&P.on){
     const st=P.st;
-    if(st&&st.phase==='q')setClock(P.end-performance.now(),st.lim);
+    if(st&&st.phase==='q'&&!st.paused)setClock(P.end-performance.now(),st.lim);
     if(k%20===0&&P.net==='on'&&(!st||Date.now()-P.seen>6000))render();
     if(k%15===0){
       if(P.net!=='on'){}
@@ -5213,6 +5799,7 @@ setInterval(()=>{
   }else if(mode==='local'&&L&&L.phase==='q'){const r=remL();setClock(r,L.lim);if(r<=0)localPick(-1)}
 },100);
 
+document.addEventListener('keydown',e=>{if(mode!=='host'||!H||e.target.closest('input,select,textarea,button'))return;if(e.key===' '||e.key==='p'||e.key==='P'){e.preventDefault();H.paused?hostResume():hostPause()}});
 addEventListener('pagehide',()=>{if(mode==='host')hostClear()});
 const g=cleanCode(new URLSearchParams(location.search).get('g'));
 if(g.length===4)goPlayer(g);else render();
