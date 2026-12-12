@@ -2642,27 +2642,37 @@ requestAnimationFrame(pollPads);
 const P={pid:store.get('trivia-pid',null)||rid(),name:store.get('trivia-name',''),code:'',on:false,st:null,pick:null,end:0,seen:0,net:'idle',conn:null,busy:false,peer:null};
 store.set('trivia-pid',P.pid);
 const sig=d=>d?[d.phase,d.qi,d.phase==='lobby'?(d.players||[]).length:'',(d.players||[]).some(p=>p&&p.pid===P.pid)].join('|'):'none';
+const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}];
 function playerNet(){
-  if(typeof Peer!=='function'){P.net='fail';render();return}
-  if(P.peer&&!P.peer.destroyed)return connect();
-  P.net='connecting';
-  const p=new Peer();P.peer=p;
-  p.on('open',()=>connect());
+  if(typeof Peer!=='function'){P.net='fail';P.why='The connection library didn\'t load.';render();return}
+  if(P.peer&&!P.peer.destroyed&&P.peer.open)return connect();
+  if(P.peer){try{P.peer.destroy()}catch{}}
+  P.net='connecting';P.stage='service';P.busy=false;
+  const opts=P.relay?{config:{iceServers:ICE,iceTransportPolicy:'relay'}}:{};
+  const p=new Peer(opts);P.peer=p;
+  const t=setTimeout(()=>{if(P.peer===p&&!p.open){P.net='fail';P.why='Couldn\'t reach the game service. The network may be blocking it.';render()}},12000);
+  p.on('open',()=>{clearTimeout(t);if(P.peer!==p)return;P.stage='linking';render();connect()});
   p.on('error',e=>{
+    if(P.peer!==p)return;
     if(e&&e.type==='peer-unavailable'){P.busy=false;P.net='nohost';render();return}
-    if(P.net!=='on'){P.busy=false;P.net='fail';render()}
+    if(P.net!=='on'&&!p.open){clearTimeout(t);P.busy=false;P.net='fail';P.why='Couldn\'t reach the game service ('+((e&&e.type)||'error')+').';render()}
   });
-  p.on('disconnected',()=>{if(!p.destroyed)setTimeout(()=>{try{p.reconnect()}catch{}},1500)});
+  p.on('disconnected',()=>{if(P.peer===p&&!p.destroyed)setTimeout(()=>{try{p.reconnect()}catch{}},1500)});
 }
 function connect(){
-  if(!P.peer||P.peer.destroyed||P.peer.disconnected||P.busy||(P.conn&&P.conn.open))return;
-  P.busy=true;
+  if(!P.peer||P.peer.destroyed||P.peer.disconnected||!P.peer.open||P.busy||(P.conn&&P.conn.open))return;
+  P.busy=true;P.tries=(P.tries||0)+1;
+  if(P.net!=='on'){P.stage='linking';if(P.tries>1)render()}
   const c=P.peer.connect(PFX+P.code,{reliable:true});
-  const t=setTimeout(()=>{if(!c.open){P.busy=false;try{c.close()}catch{}}},8000);
-  c.on('open',()=>{clearTimeout(t);P.busy=false;P.conn=c;P.net='on';send('join',{pid:P.pid,name:P.name});render()});
+  const fail=()=>{if(c.open)return;P.busy=false;try{c.close()}catch{}
+    // after two failed direct attempts, rebuild the connection forcing the relay
+    if(P.tries>=2&&!P.relay){P.relay=true;P.tries=0;playerNet()}};
+  const t=setTimeout(fail,P.relay?15000:9000);
+  c.on('iceStateChanged',st=>{if(st==='failed'){clearTimeout(t);fail()}});
+  c.on('open',()=>{clearTimeout(t);P.busy=false;P.conn=c;P.net='on';P.stage='waiting';P.tries=0;send('join',{pid:P.pid,name:P.name});render()});
   c.on('data',onState);
   c.on('close',()=>{if(P.conn===c){P.conn=null;P.net='lost';render()}});
-  c.on('error',()=>{P.busy=false});
+  c.on('error',()=>{clearTimeout(t);fail()});
 }
 function send(t,d){if(P.conn&&P.conn.open){try{P.conn.send({t,...d})}catch{}}}
 function onState(d){
@@ -2682,10 +2692,13 @@ function pAnswer(c){
 function vPlayer(){
   const top=`<div class="top">${menuBtn}<span class="meta">${P.on?esc(P.name)+' · ':''}Game ${esc(P.code)}</span></div>`;
   if(!P.on)return top+`<form class="card" id="joinF" style="max-width:520px"><h2>What should we call you?</h2><input id="pName" maxlength="20" autocomplete="nickname" value="${esc(P.name)}" placeholder="Your name"><button>Join the game</button></form>`;
-  if(P.net==='fail')return top+`<div class="center"><p class="big">Can't connect</p><p class="lede">Check your internet connection and try again.</p><button data-act="retryP">Try again</button></div>`;
+  if(P.net==='fail')return top+`<div class="center"><p class="big">Can't connect</p><p class="lede">${esc(P.why||'Check your internet connection.')} Try switching between Wi-Fi and cellular, then try again.</p><button data-act="retryP">Try again</button></div>`;
   if(P.net==='nohost')return top+`<div class="center"><p class="big">Can't find game ${esc(P.code)}</p><p class="lede">Check the code on the TV. Retrying…</p></div>`;
   const st=P.st;
-  if(P.net!=='on'||!st)return top+`<div class="center"><p class="big">${P.net==='lost'?'Reconnecting…':'Connecting…'}</p></div>`;
+  if(P.net!=='on'||!st){
+    const step=P.net==='on'?'Linked. Waiting for the TV to answer…':P.stage==='linking'?(P.relay?'Found the game. Trying the backup route…':`Found the game. Linking to the TV${P.tries>1?` (attempt ${P.tries})`:''}…`):'Reaching the game service…';
+    return top+`<div class="center"><p class="big">${P.net==='lost'?'Reconnecting…':'Connecting…'}</p><p class="lede">${step}</p></div>`;
+  }
   const me=st.players.find(p=>p.pid===P.pid);
   const list=st.players.map(p=>({name:String(p.name||'Player').slice(0,20),score:num(p.score),me:p.pid===P.pid}));
   if(st.phase==='lobby')return top+`<div class="center"><p class="big">${me?'You\'re in!':'Joining…'}</p><p class="lede">Waiting for the host to start. ${st.players.length} player${st.players.length===1?'':'s'} so far.</p></div>
@@ -2767,7 +2780,7 @@ app.addEventListener('click',e=>{
   else if(a==='goHost'){mode='host';hostInit();render()}
   else if(a==='goLocal'){mode='local';L=null;render()}
   else if(a==='retryNet'){hostNet();render()}
-  else if(a==='retryP'){P.net='idle';if(P.peer){try{P.peer.destroy()}catch{}P.peer=null}playerNet();render()}
+  else if(a==='retryP'){P.net='idle';P.tries=0;P.relay=false;if(P.peer){try{P.peer.destroy()}catch{}P.peer=null}playerNet();render()}
   else if(a==='dropPad'){H.players.delete(b.dataset.pid);render();bcast()}
   else if(a==='hostStart')hostStart();
   else if(a==='hostReveal')hostReveal();
